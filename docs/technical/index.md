@@ -36,4 +36,57 @@ The Android app's structure, the offline catalogue and notifications; added with
 
 ## Operations
 
-Configuration, CI/CD, deployment and the accessibility audit; added with the repository foundations and completed with the audit.
+The accessibility audit is added with the audit.
+
+### Configuration
+
+The API reads its configuration from environment variables, validated at start-up; `.env.example` lists them for local development.
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `DATABASE_URL` | PostgreSQL connection string | required |
+| `NODE_ENV` | `development`, `test` or `production`; production hides `/api/docs` | `development` |
+| `PORT`, `HOST` | Listening address | `3000`, `0.0.0.0` |
+| `LOG_LEVEL` | Fastify log level | `info` |
+| `WEB_DIST_DIR` | Web build served by the API, relative to `apps/api` | unset: API only |
+
+The API applies pending database migrations at start-up.
+
+### CI/CD
+
+- Every pull request runs `check` (`pnpm check` with a PostgreSQL service, then the builds), `build-android` (release APK, artifact `pmi-android-apk`), `gitleaks`, `dependency-check` and `pr-title`. All are required by the `main` and `dev` rulesets.
+- `dev` takes squash merges only; `main` takes merge commits from release pull requests.
+- On `main`, release-please opens a release pull request; merging it tags the version and updates `CHANGELOG.md`.
+- When CI passes on a push to `main`, the `deploy` workflow calls the Render deploy hook, and the `docs` workflow publishes this site to GitHub Pages.
+
+### Deployment
+
+The API and the web app run as one Render web service; the database is on Neon ([ADR 0006](../adr/0006-hosting.md)). A repository admin sets them up once:
+
+1. **Neon**: create a project with a database named `pmi` and copy its pooled connection string.
+2. **Render**: create a web service from the repository, branch `main`, with:
+   - Runtime: Node. Render reads the Node version from `.node-version`.
+   - Build command: `npm install --global pnpm@12.26.0 && pnpm install --frozen-lockfile && pnpm build`
+   - Start command: `NODE_ENV=production pnpm --filter @pmi/api start`
+   - Environment: `DATABASE_URL` (the Neon string) and `WEB_DIST_DIR=../web/dist`. `NODE_ENV` is set in the start command, not here, so the build still installs development dependencies.
+   - Health check path: `/api/health/ready`.
+   - Auto-deploy: off, so only a green CI run on `main` deploys.
+3. Copy the service's deploy hook URL into the repository secret `RENDER_DEPLOY_HOOK_URL`.
+
+### Repository secrets and variables
+
+| Name | Kind | Used by | Purpose |
+|---|---|---|---|
+| `RENDER_DEPLOY_HOOK_URL` | secret | `deploy` | Triggers the Render deploy |
+| `RELEASE_PLEASE_TOKEN` | secret | `release-please` | Fine-grained token (contents and pull requests: write) so release pull requests run CI |
+| `ANDROID_UPLOAD_KEYSTORE_BASE64` | secret | `build-android` | Base64 of the upload keystore |
+| `ANDROID_UPLOAD_STORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD` | secrets | `build-android` | Keystore password, key alias and key password |
+| `EXPO_PUBLIC_API_URL` | variable | `build-android` | API URL compiled into the APK, for example the Render service URL |
+
+Without the keystore secrets, the APK is signed with the debug key and CI shows a warning. To create the upload keystore, with the JDK's `keytool`:
+
+```sh
+keytool -genkeypair -v -keystore upload.keystore -alias upload -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Store its base64 (`base64 -w0 upload.keystore`, or `[Convert]::ToBase64String([IO.File]::ReadAllBytes("upload.keystore"))` in PowerShell) in `ANDROID_UPLOAD_KEYSTORE_BASE64`, keep the file outside the repository, and never commit it.
