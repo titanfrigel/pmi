@@ -1,9 +1,17 @@
 # Contributing
 
+## Set up
+
+Follow the [README quick start](README.md#quick-start). `pnpm install` also installs the Git hooks (lefthook). If the first pnpm command fails with "resolve the installed pnpm", run it again: pnpm was still downloading its pinned version.
+
+### Android builds on Windows
+
+If `pnpm --filter @pmi/mobile android` fails in `expo-modules-core:buildCMakeDebug` with `ninja: error: manifest 'build.ninja' still dirty`, the native build hit the Windows 260-character path limit: enable long paths and use CMake 3.30 or later from the Android SDK manager, as described in [Expo's Windows long paths guide](https://docs.expo.dev/troubleshooting/windows-long-paths/), or clone the repository into a short folder such as `C:devpmi`.
+
 ## Workflow
 
 - Work on a feature branch named `<type>/<short-topic>`, where `<type>` is a Conventional Commit type (`feat`, `fix`, `docs`, `chore`, ...), for example `feat/wish-form`.
-- Open pull requests into the integration branch: `dev`.
+- Branch from `dev` and open pull requests into `dev`, the integration branch. `main` only receives releases.
 - Releases are pull requests from `dev` into `main`.
 - Every pull request is linked to its issue on the GitHub Projects board and reviewed by another team member before merge.
 - One purpose per pull request, with a description of what changed and why. The pull request title follows Conventional Commits; CI checks it.
@@ -25,7 +33,7 @@ Run the `check` entry point before pushing; CI runs the same command:
 pnpm check
 ```
 
-This command is added with the repository tooling and is not available yet.
+It runs Biome, markdownlint, the type check, Knip, dependency-cruiser, the OpenAPI drift check and every workspace's tests. Integration tests against PostgreSQL run when `DATABASE_URL` is set, as in CI.
 
 ## Tests
 
@@ -33,7 +41,11 @@ Write tests in the same pull request as the feature they cover. The rules engine
 
 ## Hooks
 
-A secret scanner (gitleaks) runs as a pre-commit hook and again in CI. The hook install command is added here with the repository tooling.
+lefthook installs the hooks on `pnpm install` (`pnpm exec lefthook install` reinstalls them). Before each commit, gitleaks scans the staged changes and Biome formats and lints the staged files. Never skip the hooks; CI runs gitleaks and `pnpm check` again.
+
+## Versioning and releases
+
+The project follows [Semantic Versioning](https://semver.org/). release-please reads the Conventional Commits merged into `main`, opens a release pull request with the next version and the `CHANGELOG.md` entry, and tags the release when it merges. Releases go `dev` → `main` through a pull request using the release template.
 
 ## Dependencies
 

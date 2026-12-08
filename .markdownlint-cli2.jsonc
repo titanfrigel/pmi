@@ -1,0 +1,23 @@
+{
+  "config": {
+    "default": true,
+    // Long lines are normal in prose and tables.
+    "MD013": false,
+    // Inline HTML is used for language spans (lang="fr").
+    "MD033": { "allowed_elements": ["span"] },
+    // VitePress home pages put the title in front matter.
+    "MD041": false,
+    // Tables use the compact |---| delimiter row.
+    "MD060": false
+  },
+  "gitignore": true,
+  "globs": ["**/*.md"],
+  "ignores": [
+    "**/node_modules/**",
+    "docs/subject/**",
+    "docs/plans/**",
+    ".github/scripts/senior-standards/**",
+    "**/CHANGELOG.md",
+    "apps/mobile/android/**"
+  ]
+}

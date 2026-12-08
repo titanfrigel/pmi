@@ -1,1 +1,48 @@
+# Project subject: never committed
 docs/subject/
+
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Mobile (Continuous Native Generation)
+apps/mobile/android/
+apps/mobile/ios/
+apps/mobile/.expo/
+apps/mobile/expo-env.d.ts
+.kotlin/
+.metro-health-check*
+
+# Signing material: never committed
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.pem
+
+# Documentation site
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+
+# Test reports
+playwright-report/
+test-results/
+
+# Editors: shared VS Code files are committed
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# Local tooling state
+.superpowers/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+name: Task
+description: Technical or documentation work that is not a feature.
+labels: [task]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      placeholder: "- [ ] ..."
+    validations:
+      required: true
