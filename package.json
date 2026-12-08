@@ -1,0 +1,34 @@
+{
+  "name": "pmi",
+  "version": "0.0.0",
+  "private": true,
+  "description": "International mobility platform for a fictional engineering school",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "biome ci . && pnpm -r --if-present typecheck && knip && pnpm -r --if-present test",
+    "test": "pnpm -r --if-present test",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "typecheck": "pnpm -r --if-present typecheck"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "26.14.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.26.0",
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "26.6.11",
+    "knip": "6.51.1",
+    "typescript": "7.0.2"
+  }
+}
