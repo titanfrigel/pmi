@@ -63,8 +63,8 @@ The API applies pending database migrations at start-up.
 
 The API and the web app run as one Render web service; the database is on Neon ([ADR 0006](../adr/0006-hosting.md)). A repository admin sets them up once:
 
-1. **Neon**: create a project with a database named `pmi` and copy its pooled connection string.
-2. **Render**: create a web service from the repository, branch `main`, with:
+1. **Neon**: create a project named `pmi` in AWS Europe Central 1 (Frankfurt) with PostgreSQL 18, a database and a role both named `pmi`, and copy its pooled connection string.
+2. **Render**: create a web service from the repository, branch `main`, region Frankfurt (next to the database), with:
    - Runtime: Node. Render reads the Node version from `.node-version`.
    - Build command: `npm install --global pnpm@12.26.0 && pnpm install --frozen-lockfile && pnpm build`
    - Start command: `NODE_ENV=production pnpm --filter @pmi/api start`
