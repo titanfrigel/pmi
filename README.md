@@ -54,6 +54,7 @@ pnpm --filter @pmi/mobile android
 - [Requirements](docs/product/requirements.md)
 - [Architecture overview](docs/architecture/overview.md)
 - [Architecture decision records](docs/adr/README.md)
+- [External services](docs/technical/external-services.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 

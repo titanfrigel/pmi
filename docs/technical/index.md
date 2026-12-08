@@ -36,7 +36,7 @@ The Android app's structure, the offline catalogue and notifications; added with
 
 ## Operations
 
-The accessibility audit is added with the audit.
+The accessibility audit is added with the audit. The hosted services, their accounts and limits are listed in [External services](external-services.md).
 
 ### Configuration
 
