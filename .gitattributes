@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.pdf binary
+*.jar binary
+*.keystore binary
+pnpm-lock.yaml linguist-generated=true merge=binary
+packages/api-client/src/schema.d.ts linguist-generated=true
+apps/api/openapi.json linguist-generated=true

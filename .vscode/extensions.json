@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "biomejs.biome",
+    "DavidAnson.vscode-markdownlint",
+    "vitest.explorer",
+    "expo.vscode-expo-tools",
+    "EditorConfig.EditorConfig"
+  ]
+}
