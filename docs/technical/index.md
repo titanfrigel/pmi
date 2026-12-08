@@ -38,7 +38,7 @@ Known accessibility gap, to resolve in the accessibility audit (M6): React Nativ
 
 ## Operations
 
-The accessibility audit is added with the audit.
+The accessibility audit is added with the audit. The hosted services, their accounts and limits are listed in [External services](external-services.md).
 
 ### Configuration
 

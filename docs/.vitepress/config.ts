@@ -23,6 +23,13 @@ export default defineConfig({
         text: "Architecture",
         items: [{ text: "Architecture overview", link: "/architecture/overview" }],
       },
+      {
+        text: "Technical documentation",
+        items: [
+          { text: "Overview", link: "/technical/" },
+          { text: "External services", link: "/technical/external-services" },
+        ],
+      },
       { text: "Decisions", items: [{ text: "Decision records", link: "/adr/" }] },
     ],
     socialLinks: [{ icon: "github", link: "https://github.com/titanfrigel/pmi" }],
