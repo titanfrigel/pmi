@@ -1,7 +1,7 @@
 import { createDatabase } from "./adapters/persistence/database.ts";
 import { runMigrations } from "./adapters/persistence/migrate.ts";
-import { buildApp } from "./app.ts";
 import { type AppConfig, ConfigError, loadConfig } from "./config.ts";
+import { start } from "./startup.ts";
 
 function readConfig(): AppConfig {
   try {
@@ -15,21 +15,13 @@ function readConfig(): AppConfig {
   }
 }
 
-async function main(): Promise<void> {
-  const config = readConfig();
-  try {
-    await runMigrations(config.databaseUrl);
-  } catch (error) {
-    console.error("Startup failed while applying database migrations:", error);
-    process.exit(1);
-  }
-  const database = createDatabase(config.databaseUrl);
-  const app = await buildApp({ config, readiness: database.readiness });
-  app.addHook("onClose", () => database.close());
-  for (const signal of ["SIGINT", "SIGTERM"] as const) {
-    process.once(signal, () => void app.close());
-  }
-  await app.listen({ port: config.port, host: config.host });
+const app = await start({
+  config: readConfig(),
+  runMigrations,
+  createDatabase,
+  exit: (code) => process.exit(code),
+  log: { error: console.error, warn: console.warn },
+});
+for (const signal of ["SIGINT", "SIGTERM"] as const) {
+  process.once(signal, () => void app.close());
 }
-
-await main();
