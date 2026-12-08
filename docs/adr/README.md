@@ -18,3 +18,4 @@
 | 0012 | [Assignment algorithms](0012-assignment-algorithms.md) | accepted | 2026-12-07 |
 | 0013 | [Documentation site](0013-documentation-site.md) | accepted | 2026-12-07 |
 | 0014 | [Architecture style](0014-architecture-style.md) | accepted | 2026-12-07 |
+| 0015 | [Repository tooling](0015-repository-tooling.md) | accepted | 2026-12-08 |
