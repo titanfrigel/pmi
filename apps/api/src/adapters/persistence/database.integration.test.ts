@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createDatabase } from "./database.js";
-import { runMigrations } from "./migrate.js";
+import { createDatabase } from "./database.ts";
+import { runMigrations } from "./migrate.ts";
 
 const url = process.env.DATABASE_URL;
 

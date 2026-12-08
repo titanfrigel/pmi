@@ -1,1 +1,1 @@
-export { DomainError } from "./errors.js";
+export { DomainError } from "./errors.ts";

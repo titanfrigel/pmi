@@ -1,7 +1,7 @@
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { z } from "zod";
-import type { ReadinessProbe } from "../../application/ports/readiness.js";
-import { sendProblem } from "./problem-details.js";
+import type { ReadinessProbe } from "../../application/ports/readiness.ts";
+import { sendProblem } from "./problem-details.ts";
 
 const healthResponse = z.object({ status: z.literal("ok") });
 const readyResponse = z.object({ status: z.literal("ok"), database: z.literal("ok") });

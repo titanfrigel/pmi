@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ConfigError, loadConfig } from "./config.js";
+import { ConfigError, loadConfig } from "./config.ts";
 
 describe("loadConfig", () => {
   it("applies defaults", () => {

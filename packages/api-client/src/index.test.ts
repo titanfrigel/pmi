@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { createApiClient } from "./index.js";
+import { createApiClient } from "./index.ts";
 
 describe("createApiClient", () => {
   it("calls the API at the base URL and returns typed data", async () => {

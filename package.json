@@ -11,7 +11,9 @@
     "lint": "biome lint .",
     "format": "biome format --write .",
     "typecheck": "pnpm -r --if-present typecheck",
-    "openapi": "pnpm --filter @pmi/api openapi:export && pnpm --filter @pmi/api-client generate"
+    "openapi": "pnpm --filter @pmi/api openapi:export && pnpm --filter @pmi/api-client generate",
+    "dev": "docker compose up -d --wait db && pnpm -r --parallel dev",
+    "build": "pnpm --filter @pmi/web build && pnpm --filter @pmi/api build"
   },
   "devEngines": {
     "packageManager": {

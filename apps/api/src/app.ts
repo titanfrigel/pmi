@@ -6,10 +6,11 @@ import {
   serializerCompiler,
   validatorCompiler,
 } from "fastify-type-provider-zod";
-import { registerErrorHandling } from "./adapters/http/error-handler.js";
-import { healthRoutes } from "./adapters/http/health-routes.js";
-import type { ReadinessProbe } from "./application/ports/readiness.js";
-import type { AppConfig } from "./config.js";
+import { registerErrorHandling } from "./adapters/http/error-handler.ts";
+import { healthRoutes } from "./adapters/http/health-routes.ts";
+import { registerWebApp } from "./adapters/http/static-routes.ts";
+import type { ReadinessProbe } from "./application/ports/readiness.ts";
+import type { AppConfig } from "./config.ts";
 
 export type AppDependencies = {
   config: AppConfig;
@@ -20,7 +21,7 @@ export async function buildApp({ config, readiness }: AppDependencies): Promise<
   const app = Fastify({ logger: { level: config.logLevel } });
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
-  registerErrorHandling(app);
+  registerErrorHandling(app, { serveAppShell: config.webDistDir !== undefined });
 
   await app.register(fastifySwagger, {
     openapi: {
@@ -34,5 +35,8 @@ export async function buildApp({ config, readiness }: AppDependencies): Promise<
   }
 
   await app.register(healthRoutes, { prefix: "/api", readiness });
+  if (config.webDistDir !== undefined) {
+    await registerWebApp(app, config.webDistDir);
+  }
   return app;
 }

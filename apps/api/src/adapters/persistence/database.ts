@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import pg from "pg";
-import type { ReadinessProbe } from "../../application/ports/readiness.js";
+import type { ReadinessProbe } from "../../application/ports/readiness.ts";
 
 export type Database = {
   db: NodePgDatabase;

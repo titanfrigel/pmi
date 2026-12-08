@@ -1,17 +1,24 @@
 import { DomainError } from "@pmi/domain";
 import type { FastifyError, FastifyInstance } from "fastify";
 import { hasZodFastifySchemaValidationErrors } from "fastify-type-provider-zod";
-import { type FieldError, sendProblem } from "./problem-details.js";
+import { type FieldError, sendProblem } from "./problem-details.ts";
+import { sendAppShell, wantsAppShell } from "./static-routes.ts";
 
 function fieldName(instancePath: string): string {
   return instancePath.replace(/^\//, "").replaceAll("/", ".");
 }
 
-/** Maps every error and unknown route to RFC 9457 problem details. */
-export function registerErrorHandling(app: FastifyInstance): void {
-  app.setNotFoundHandler((_request, reply) =>
-    sendProblem(reply, { type: "about:blank", title: "Not Found", status: 404 }),
-  );
+export type ErrorHandlingOptions = { serveAppShell: boolean };
+
+/**
+ * Maps every error and unknown route to RFC 9457 problem details. When the web app is served,
+ * unknown non-API GET routes receive its shell so client-side routing can take over.
+ */
+export function registerErrorHandling(app: FastifyInstance, options: ErrorHandlingOptions): void {
+  app.setNotFoundHandler((request, reply) => {
+    if (options.serveAppShell && wantsAppShell(request)) return sendAppShell(reply);
+    return sendProblem(reply, { type: "about:blank", title: "Not Found", status: 404 });
+  });
 
   app.setErrorHandler((error: FastifyError, request, reply) => {
     if (hasZodFastifySchemaValidationErrors(error)) {

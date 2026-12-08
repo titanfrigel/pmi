@@ -1,6 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { afterEach, describe, expect, it } from "vitest";
-import { buildTestApp } from "../../testing/app.js";
+import { buildTestApp } from "../../testing/app.ts";
 
 let app: FastifyInstance | undefined;
 afterEach(async () => {

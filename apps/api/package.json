@@ -14,6 +14,7 @@
     "db:migrate": "tsx --env-file-if-exists=../../.env scripts/migrate.ts"
   },
   "dependencies": {
+    "@fastify/static": "11.0.0",
     "@fastify/swagger": "9.9.5",
     "@fastify/swagger-ui": "6.1.5",
     "@pmi/domain": "workspace:*",

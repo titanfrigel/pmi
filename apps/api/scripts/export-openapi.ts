@@ -1,7 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { buildApp } from "../src/app.js";
-import { loadConfig } from "../src/config.js";
+import { buildApp } from "../src/app.ts";
+import { loadConfig } from "../src/config.ts";
 
 type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
 

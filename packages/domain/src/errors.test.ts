@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DomainError } from "./errors.js";
+import { DomainError } from "./errors.ts";
 
 describe("DomainError", () => {
   it("keeps its code and message and is an Error", () => {

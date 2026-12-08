@@ -1,7 +1,7 @@
-import { createDatabase } from "./adapters/persistence/database.js";
-import { runMigrations } from "./adapters/persistence/migrate.js";
-import { buildApp } from "./app.js";
-import { type AppConfig, ConfigError, loadConfig } from "./config.js";
+import { createDatabase } from "./adapters/persistence/database.ts";
+import { runMigrations } from "./adapters/persistence/migrate.ts";
+import { buildApp } from "./app.ts";
+import { type AppConfig, ConfigError, loadConfig } from "./config.ts";
 
 function readConfig(): AppConfig {
   try {

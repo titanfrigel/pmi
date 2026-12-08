@@ -1,6 +1,6 @@
-import { buildApp } from "../app.js";
-import type { ReadinessProbe } from "../application/ports/readiness.js";
-import type { AppConfig } from "../config.js";
+import { buildApp } from "../app.ts";
+import type { ReadinessProbe } from "../application/ports/readiness.ts";
+import type { AppConfig } from "../config.ts";
 
 const testConfig: AppConfig = {
   nodeEnv: "test",
@@ -13,6 +13,9 @@ const testConfig: AppConfig = {
 
 const healthyProbe: ReadinessProbe = { check: async () => {} };
 
-export function buildTestApp(readiness: ReadinessProbe = healthyProbe) {
-  return buildApp({ config: testConfig, readiness });
+export function buildTestApp(
+  readiness: ReadinessProbe = healthyProbe,
+  overrides: Partial<AppConfig> = {},
+) {
+  return buildApp({ config: { ...testConfig, ...overrides }, readiness });
 }

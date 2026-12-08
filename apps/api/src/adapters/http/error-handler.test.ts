@@ -3,7 +3,7 @@ import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { afterEach, describe, expect, it } from "vitest";
 import { z } from "zod";
-import { buildTestApp } from "../../testing/app.js";
+import { buildTestApp } from "../../testing/app.ts";
 
 let app: FastifyInstance | undefined;
 afterEach(async () => {
