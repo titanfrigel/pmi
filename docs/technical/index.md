@@ -78,7 +78,7 @@ The API and the web app run as one Render web service; the database is on Neon (
 | Name | Kind | Used by | Purpose |
 |---|---|---|---|
 | `RENDER_DEPLOY_HOOK_URL` | secret | `deploy` | Triggers the Render deploy |
-| `RELEASE_PLEASE_TOKEN` | secret | `release-please` | Fine-grained token (contents and pull requests: write) so release pull requests run CI |
+| `RELEASE_PLEASE_TOKEN` | secret | `release-please` | Fine-grained token for this repository only (contents, issues and pull requests: read and write) so release pull requests run CI |
 | `ANDROID_UPLOAD_KEYSTORE_BASE64` | secret | `build-android` | Base64 of the upload keystore |
 | `ANDROID_UPLOAD_STORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD` | secrets | `build-android` | Keystore password, key alias and key password |
 | `EXPO_PUBLIC_API_URL` | variable | `build-android` | API URL compiled into the APK, for example the Render service URL |
