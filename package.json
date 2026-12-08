@@ -6,11 +6,12 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "check": "biome ci . && pnpm -r --if-present typecheck && knip && pnpm -r --if-present test",
+    "check": "biome ci . && pnpm -r --if-present typecheck && knip && node scripts/check-openapi.mjs && pnpm -r --if-present test",
     "test": "pnpm -r --if-present test",
     "lint": "biome lint .",
     "format": "biome format --write .",
-    "typecheck": "pnpm -r --if-present typecheck"
+    "typecheck": "pnpm -r --if-present typecheck",
+    "openapi": "pnpm --filter @pmi/api openapi:export && pnpm --filter @pmi/api-client generate"
   },
   "devEngines": {
     "packageManager": {

@@ -27,6 +27,6 @@ await app.ready();
 const document = sortKeys(app.swagger() as unknown as Json);
 await app.close();
 
-const target = fileURLToPath(new URL("../openapi.json", import.meta.url));
+const target = process.argv[2] ?? fileURLToPath(new URL("../openapi.json", import.meta.url));
 writeFileSync(target, `${JSON.stringify(document, null, 2)}\n`);
 console.log(`openapi: wrote ${target}`);
