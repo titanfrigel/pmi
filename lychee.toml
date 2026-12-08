@@ -1,6 +1,14 @@
 # Link checking for Markdown files (ADR 0015), run by the links workflow.
-exclude_path = ['node_modules', 'docs/subject', 'docs/.vitepress/dist', 'docs/.vitepress/cache']
-exclude = ['^http://localhost', '^http://10\.0\.2\.2']
-include_fragments = true
+exclude_path = ['(^|/)node_modules/', '^docs/subject/', '^docs/\.vitepress/(dist|cache)/']
+exclude = [
+  '^http://localhost',
+  '^http://10\.0\.2\.2',
+  # Publishers behind DOI links reject automated requests (403).
+  '^https://doi\.org/',
+  # The documentation site and workflow badges exist only once main is deployed.
+  '^https://titanfrigel\.github\.io/pmi',
+  '^https://github\.com/titanfrigel/pmi/actions/workflows/.*/badge\.svg',
+]
+include_fragments = "full"
 max_retries = 3
-accept = ['200..=299', '429']
+accept = ["200..=299", "429"]
