@@ -16,7 +16,7 @@ export type AppDependencies = {
   readiness: ReadinessProbe;
 };
 
-export async function buildApp({ config }: AppDependencies): Promise<FastifyInstance> {
+export async function buildApp({ config, readiness }: AppDependencies): Promise<FastifyInstance> {
   const app = Fastify({ logger: { level: config.logLevel } });
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
@@ -33,6 +33,6 @@ export async function buildApp({ config }: AppDependencies): Promise<FastifyInst
     await app.register(fastifySwaggerUi, { routePrefix: "/api/docs" });
   }
 
-  await app.register(healthRoutes, { prefix: "/api" });
+  await app.register(healthRoutes, { prefix: "/api", readiness });
   return app;
 }

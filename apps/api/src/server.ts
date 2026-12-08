@@ -1,10 +1,11 @@
+import { createDatabase } from "./adapters/persistence/database.js";
+import { runMigrations } from "./adapters/persistence/migrate.js";
 import { buildApp } from "./app.js";
-import { ConfigError, loadConfig } from "./config.js";
+import { type AppConfig, ConfigError, loadConfig } from "./config.js";
 
-async function main(): Promise<void> {
-  let config: ReturnType<typeof loadConfig>;
+function readConfig(): AppConfig {
   try {
-    config = loadConfig(process.env);
+    return loadConfig(process.env);
   } catch (error) {
     if (error instanceof ConfigError) {
       console.error(error.message);
@@ -12,7 +13,22 @@ async function main(): Promise<void> {
     }
     throw error;
   }
-  const app = await buildApp({ config, readiness: { check: async () => {} } });
+}
+
+async function main(): Promise<void> {
+  const config = readConfig();
+  try {
+    await runMigrations(config.databaseUrl);
+  } catch (error) {
+    console.error("Startup failed while applying database migrations:", error);
+    process.exit(1);
+  }
+  const database = createDatabase(config.databaseUrl);
+  const app = await buildApp({ config, readiness: database.readiness });
+  app.addHook("onClose", () => database.close());
+  for (const signal of ["SIGINT", "SIGTERM"] as const) {
+    process.once(signal, () => void app.close());
+  }
   await app.listen({ port: config.port, host: config.host });
 }
 
