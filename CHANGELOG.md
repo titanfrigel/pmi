@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/titanfrigel/pmi/compare/v0.1.0...v0.1.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **api:** survive dropped database connections and name the database at startup ([#15](https://github.com/titanfrigel/pmi/issues/15)) ([13a8607](https://github.com/titanfrigel/pmi/commit/13a86077b2afcb919d3beead6d7c7ace45e552b1))
+
 ## 0.1.0 (2026-12-08)
 
 
