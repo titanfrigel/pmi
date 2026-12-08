@@ -1,6 +1,6 @@
 # Link checking for Markdown files (ADR 0015), run by the links workflow.
-exclude_path = ["node_modules", "docs/subject", "docs/.vitepress/dist", "docs/.vitepress/cache"]
-exclude = ["^http://localhost", "^http://10\.0\.2\.2"]
+exclude_path = ['node_modules', 'docs/subject', 'docs/.vitepress/dist', 'docs/.vitepress/cache']
+exclude = ['^http://localhost', '^http://10\.0\.2\.2']
 include_fragments = true
 max_retries = 3
-accept = ["200..=299", "429"]
+accept = ['200..=299', '429']
