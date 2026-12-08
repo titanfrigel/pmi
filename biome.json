@@ -10,7 +10,8 @@
       "!.github/scripts/senior-standards",
       "!packages/api-client/src/schema.d.ts",
       "!apps/api/openapi.json",
-      "!apps/api/drizzle"
+      "!apps/api/drizzle",
+      "!.release-please-manifest.json"
     ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
