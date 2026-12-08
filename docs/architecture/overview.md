@@ -245,7 +245,7 @@ Decisions are recorded as ADRs; see the [decision index](../adr/README.md).
 | `apps/web`, `apps/mobile` | `packages/api-client`, `packages/domain` types only | `apps/api`, each other |
 | `packages/api-client` | Generated types, `openapi-fetch` | `apps/*`, `packages/domain` |
 
-Enforcement: dependency-cruiser ([ADR 0015](../adr/0015-repository-tooling.md)) checks these rules from `.dependency-cruiser.cjs` in `pnpm layers`, part of `pnpm check` locally and in CI; a violation fails the build. Test files are exempt from the purity rules.
+Enforcement: dependency-cruiser ([ADR 0015](../adr/0015-repository-tooling.md)) checks every row from `.dependency-cruiser.cjs` in `pnpm layers`, part of `pnpm check` locally and in CI; a violation fails the build. "Types only" allows `import type` and nothing else. Test files are exempt from the purity and adapter rules.
 
 ## 11. Risks and technical debt
 

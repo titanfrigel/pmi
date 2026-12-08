@@ -34,6 +34,8 @@ The generator's parameters and seeding; added with the generator.
 
 The Android app's structure, the offline catalogue and notifications; added with the mobile features.
 
+Known accessibility gap, to resolve in the accessibility audit (M6): React Native implements `accessibilityLanguage` on iOS only, so TalkBack reads the French part of the fictional-school notice with the English voice (WCAG 3.1.2 Language of Parts). The prop stays on the notice for the day React Native supports it on Android; the audit decides between a native locale span and a documented exception.
+
 ## Operations
 
 The accessibility audit is added with the audit.
