@@ -1,4 +1,3 @@
-import { StatusBar } from "expo-status-bar";
 import { StyleSheet, Text, View } from "react-native";
 import { FictionalNotice } from "./src/components/fictional-notice";
 
@@ -12,7 +11,6 @@ export default function App() {
         <Text style={styles.body}>Choose where you will spend your fourth year abroad.</Text>
       </View>
       <FictionalNotice />
-      <StatusBar style="auto" />
     </View>
   );
 }

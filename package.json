@@ -6,14 +6,19 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "check": "biome ci . && pnpm -r --if-present typecheck && knip && node scripts/check-openapi.mjs && pnpm -r --if-present test",
+    "check": "biome ci . && pnpm lint:md && pnpm -r --if-present typecheck && knip && pnpm layers && node scripts/check-openapi.mjs && pnpm -r --if-present test",
     "test": "pnpm -r --if-present test",
     "lint": "biome lint .",
     "format": "biome format --write .",
     "typecheck": "pnpm -r --if-present typecheck",
     "openapi": "pnpm --filter @pmi/api openapi:export && pnpm --filter @pmi/api-client generate",
     "dev": "docker compose up -d --wait db && pnpm -r --parallel dev",
-    "build": "pnpm --filter @pmi/web build && pnpm --filter @pmi/api build"
+    "build": "pnpm --filter @pmi/web build && pnpm --filter @pmi/api build",
+    "layers": "depcruise apps packages --config .dependency-cruiser.cjs --output-type err",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "lint:md": "markdownlint-cli2",
+    "prepare": "lefthook install"
   },
   "devEngines": {
     "packageManager": {
@@ -31,7 +36,11 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@types/node": "26.6.11",
+    "dependency-cruiser": "18.9.0",
     "knip": "6.51.1",
-    "typescript": "7.0.2"
+    "lefthook": "2.3.1",
+    "markdownlint-cli2": "0.24.2",
+    "typescript": "6.0.3",
+    "vitepress": "1.6.4"
   }
 }
