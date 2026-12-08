@@ -17,6 +17,20 @@ module.exports = {
       to: { pathNot: ["^apps/api/src/application/", "^packages/domain/"] },
     },
     {
+      name: "adapters-not-each-other",
+      comment: "An adapter does not reach into another adapter; the composition root wires them.",
+      severity: "error",
+      from: { path: "^apps/api/src/adapters/([^/]+)/", pathNot: "\\.test\\.tsx?$" },
+      to: { path: "^apps/api/src/adapters/", pathNot: "^apps/api/src/adapters/$1/" },
+    },
+    {
+      name: "apps-domain-types-only",
+      comment: "The web and mobile apps may use domain types, never run domain code.",
+      severity: "error",
+      from: { path: "^apps/(web|mobile)/" },
+      to: { path: "^packages/domain/", dependencyTypesNot: ["type-only"] },
+    },
+    {
       name: "apps-no-api-internals",
       comment: "Client apps talk to the API through @pmi/api-client only.",
       severity: "error",
