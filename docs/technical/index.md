@@ -66,8 +66,8 @@ The API and the web app run as one Render web service; the database is on Neon (
 1. **Neon**: create a project named `pmi` in AWS Europe Central 1 (Frankfurt) with PostgreSQL 18, a database and a role both named `pmi`, and copy its pooled connection string.
 2. **Render**: create a web service from the repository, branch `main`, region Frankfurt (next to the database), with:
    - Runtime: Node. Render reads the Node version from `.node-version`.
-   - Build command: `npm install --global pnpm@12.26.0 && pnpm install --frozen-lockfile && pnpm build`
-   - Start command: `NODE_ENV=production pnpm --filter @pmi/api start`
+   - Build command: `npm install --global --prefix "$HOME/.local" pnpm@12.26.0 && export PATH="$HOME/.local/bin:$PATH" && pnpm install --frozen-lockfile && pnpm build`. Render's global Node folder is read-only, so pnpm goes into a user prefix placed first on `PATH`, where the build's nested `pnpm` calls find it too.
+   - Start command: `cd apps/api && NODE_ENV=production node dist/server.js`
    - Environment: `DATABASE_URL` (the Neon string) and `WEB_DIST_DIR=../web/dist`. `NODE_ENV` is set in the start command, not here, so the build still installs development dependencies.
    - Health check path: `/api/health/ready`.
    - Auto-deploy: off, so only a green CI run on `main` deploys.
