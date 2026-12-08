@@ -16,6 +16,7 @@
     "**/node_modules/**",
     "docs/subject/**",
     "docs/plans/**",
+    ".github/scripts/senior-standards/**",
     "**/CHANGELOG.md",
     "apps/mobile/android/**"
   ]

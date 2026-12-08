@@ -29,21 +29,22 @@ Web platform and native Android app for a fictional engineering school that assi
 
 ## Commands
 
-The toolchain is not installed yet; repository tooling setup adds these. Intended entry points:
-
-- `pnpm check`: lint, format check, type check, layer rules and all tests; CI runs the same.
-- `pnpm dev`: API and web app with demo data.
-- `pnpm test`: all tests.
+- `pnpm check`: Biome, markdownlint, type check, Knip, layer rules (dependency-cruiser), OpenAPI drift and all tests; CI runs the same.
+- `pnpm dev`: PostgreSQL in Docker Compose, the API and the web app in watch mode.
+- `pnpm test`: all tests; set `DATABASE_URL` to include the PostgreSQL integration tests.
+- `pnpm openapi`: regenerate `apps/api/openapi.json` and the client after changing an API route.
+- `pnpm --filter @pmi/mobile android`: build and run the Android development build.
+- Mobile packages: install with `pnpm exec expo install <package>` in `apps/mobile` so versions match the Expo SDK.
 
 ## Layout
 
-Planned layout (see the architecture overview):
+See the architecture overview for the layers:
 
 - `apps/api`: Fastify API; `application` (use cases, ports) and `adapters` (HTTP, persistence, auth, push, import).
 - `apps/web`: Vite + React SPA, feature folders.
 - `apps/mobile`: Expo Android app, feature folders.
 - `packages/domain`: pure domain (rules engine, algorithms, stability checker, generator); no I/O dependencies.
-- `packages/api-client`: generated from the OpenAPI document; do not edit generated files.
+- `packages/api-client`: typed client; `src/schema.d.ts` is generated from `apps/api/openapi.json`, do not edit it.
 - `data/`: curated university records with sources and photo licences.
 - `docs/`: requirements, architecture, ADRs, user and technical docs (VitePress).
 - `docs/subject/`: the project subject, ignored by git; do not commit.
@@ -55,6 +56,7 @@ Planned layout (see the architecture overview):
 - Layer rules in `docs/architecture/overview.md` are enforced in CI; do not bypass them.
 - Update docs in the same change as the code. ADRs are append-only.
 - Add a dependency, service, database or hosting provider only through the decision gate and an accepted ADR.
+- Relative imports in TypeScript workspaces use `.ts`/`.tsx` extensions (Node runs workspace packages from source); the Expo app uses extensionless imports.
 - Validate only at I/O boundaries with Zod; the domain throws typed errors; the API maps them to RFC 9457 problem details with field errors.
 - Students reach their own data only through `/me/...` routes; routes with a student id are admin-only.
 - Rule configurations and published runs are immutable; changes create new versions.

@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-12-08
-packages: [pnpm, "@biomejs/biome", vitest, "@vitest/coverage-v8", "@testing-library/react", "@testing-library/user-event", "@testing-library/jest-dom", jsdom, axe-core, jest, jest-expo, "@testing-library/react-native", "@types/jest", knip, dependency-cruiser, lefthook, markdownlint-cli2, "@fastify/static", tsx, "@types/node", "@types/react", "@playwright/test", "@axe-core/playwright"]
+packages: [pnpm, "@biomejs/biome", vitest, "@vitest/coverage-v8", "@testing-library/react", "@testing-library/user-event", "@testing-library/jest-dom", jsdom, axe-core, jest, jest-expo, "@testing-library/react-native", "@types/jest", knip, dependency-cruiser, lefthook, markdownlint-cli2, "@fastify/static", tsx, "@types/node", "@types/react", "@types/react-dom", "@playwright/test", "@axe-core/playwright"]
 ---
 
 # Repository tooling
@@ -38,7 +38,7 @@ The monorepo (ADR 0003) needs one toolchain that three people run the same way l
 | Dependency updates | Renovate targeting `dev` | Dependabot: weaker grouping and lockfile maintenance |
 | Code scanning | CodeQL default setup, OpenSSF Scorecard action | CodeQL workflow file: more to maintain |
 | Releases | release-please action v4, SemVer, generated `CHANGELOG.md` | Changesets: duplicates Conventional Commit PR titles |
-| API runtime support | `@fastify/static` (serves the web build), `tsx` (dev runner) | — |
+| API runtime support | `@fastify/static` (serves the web build), `tsx` (dev runner); type packages `@types/node`, `@types/react`, `@types/react-dom` | — |
 | Local database | Docker Compose with the official `postgres:18` image | `postgres:19`: just released, ahead of managed hosts |
 | Android build in CI | `expo prebuild` (Continuous Native Generation, `android/` ignored) + Gradle `assembleRelease`, signed with a CI keystore held in GitHub secrets | Debug APK: not representative of release |
 | Repository files | MIT licence, Contributor Covenant 2.1, CODEOWNERS, shared VS Code settings and extensions | Dev container: Docker and Android emulators conflict on Windows |

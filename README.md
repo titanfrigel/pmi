@@ -10,20 +10,45 @@ The administration must assign every student a destination that respects their o
 
 ## Quick start
 
-The toolchain is being set up; exact prerequisites and commands land here with the first tooling change. The target is one command that installs dependencies, starts PostgreSQL in Docker Compose, runs migrations and loads the demo data, and an Expo development build for the Android emulator.
+Prerequisites:
+
+- [pnpm](https://pnpm.io/installation) 11 or later. The repository pins its pnpm version and Node.js 26 in `package.json`; pnpm downloads both on first use, so a system Node.js is not required.
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) for the local PostgreSQL database.
+- [gitleaks](https://github.com/gitleaks/gitleaks#installing), used by the pre-commit hook (`winget install gitleaks` or `brew install gitleaks`).
+- For the Android app: [Android Studio](https://developer.android.com/studio) with an emulator, and JDK 17 or later (Android Studio ships one).
+
+Install and run:
+
+```sh
+pnpm install
+cp .env.example .env        # PowerShell: Copy-Item .env.example .env
+pnpm dev                    # starts PostgreSQL, the API on :3000 and the web app on :5173
+```
+
+Run the Android app on a started emulator, with `pnpm dev` running for the API:
+
+```sh
+pnpm --filter @pmi/mobile android
+```
 
 ## Commands
 
-The commands below are the planned entry points; they are added with the repository tooling and are not available yet.
-
 | Command | What it does |
 |---|---|
-| `pnpm check` | Runs the `check` entry point: lint, format check, type check, layer rules and all tests. CI runs the same command. |
-| `pnpm dev` | Starts the API and the web app with demo data. |
-| `pnpm test` | Runs all tests. |
+| `pnpm check` | Lint and format check, Markdown lint, type check, unused code, layer rules, OpenAPI drift and all tests. CI runs the same command. |
+| `pnpm dev` | Starts PostgreSQL (Docker Compose), the API and the web app in watch mode. |
+| `pnpm test` | Runs every workspace's tests. |
+| `pnpm build` | Builds the web app, then the API; the API serves the web build when `WEB_DIST_DIR` is set. |
+| `pnpm format` | Formats code with Biome. |
+| `pnpm openapi` | Regenerates `apps/api/openapi.json` and the typed API client after an API change. |
+| `pnpm layers` | Checks the architecture layer rules. |
+| `pnpm docs:dev` | Serves the documentation site locally. |
+| `pnpm --filter @pmi/api db:generate` | Generates a migration from the Drizzle schema. |
+| `pnpm --filter @pmi/mobile android` | Builds and installs the Android development build on the emulator. |
 
 ## Documentation
 
+- [Documentation site](https://titanfrigel.github.io/pmi/)
 - [Requirements](docs/product/requirements.md)
 - [Architecture overview](docs/architecture/overview.md)
 - [Architecture decision records](docs/adr/README.md)
