@@ -1,5 +1,7 @@
 # International Mobility Platform
 
+[![ci](https://github.com/titanfrigel/pmi/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/titanfrigel/pmi/actions/workflows/ci.yml) [![docs](https://github.com/titanfrigel/pmi/actions/workflows/docs.yml/badge.svg?branch=main)](https://titanfrigel.github.io/pmi/)
+
 A web platform and an Android app for a fictional engineering school that assigns its 1,000 fourth-year students to 100 real partner universities, using configurable, versioned rules and two assignment algorithms. Built as an educational project.
 
 > **Educational project: fictional partnerships.** The universities are real; the school, its partnerships and all students are fictional and generated.

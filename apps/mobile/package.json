@@ -26,11 +26,14 @@
   "jest": {
     "preset": "jest-expo",
     "testMatch": [
-      "<rootDir>/src/**/*.test.{ts,tsx}"
+      "<rootDir>/src/**/*.test.{ts,tsx}",
+      "<rootDir>/plugins/**/*.test.ts"
     ],
     "collectCoverageFrom": [
       "src/**/*.{ts,tsx}",
-      "!src/**/*.test.{ts,tsx}"
+      "!src/**/*.test.{ts,tsx}",
+      "plugins/**/*.js",
+      "!plugins/**/*.test.ts"
     ],
     "coverageReporters": [
       "text-summary",

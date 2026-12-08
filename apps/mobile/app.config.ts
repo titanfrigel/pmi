@@ -1,4 +1,5 @@
 import type { ExpoConfig } from "expo/config";
+import withReleaseSigning from "./plugins/release-signing.js";
 
 const config: ExpoConfig = {
   name: "International mobility",
@@ -21,4 +22,4 @@ const config: ExpoConfig = {
   },
 };
 
-export default config;
+export default (): ExpoConfig => withReleaseSigning(config);
