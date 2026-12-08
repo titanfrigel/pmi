@@ -5,6 +5,8 @@ exclude = [
   '^http://10\.0\.2\.2',
   # Publishers behind DOI links reject automated requests (403).
   '^https://doi\.org/',
+  # npmjs.com blocks requests from CI runners (403).
+  '^https://www\.npmjs\.com/',
   # The documentation site and workflow badges exist only once main is deployed.
   '^https://titanfrigel\.github\.io/pmi',
   '^https://github\.com/titanfrigel/pmi/actions/workflows/.*/badge\.svg',
