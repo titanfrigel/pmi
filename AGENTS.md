@@ -52,6 +52,7 @@ See the architecture overview for the layers:
 ## Conventions
 
 - Conventional Commits.
+- When work on an issue's task starts, set the issue to "In progress" on the GitHub Projects board (project 3, owner `titanfrigel`) if it is not already.
 - Feature branches `<type>/<short-topic>` from `dev`; PRs into `dev`; release PRs `dev` → `main`.
 - Layer rules in `docs/architecture/overview.md` are enforced in CI; do not bypass them.
 - Update docs in the same change as the code. ADRs are append-only.
