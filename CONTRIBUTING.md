@@ -10,6 +10,7 @@ If `pnpm --filter @pmi/mobile android` fails in `expo-modules-core:buildCMakeDeb
 
 ## Workflow
 
+- When you start working on an issue, move it to "In progress" on the GitHub Projects board if it is not there already.
 - Work on a feature branch named `<type>/<short-topic>`, where `<type>` is a Conventional Commit type (`feat`, `fix`, `docs`, `chore`, ...), for example `feat/wish-form`.
 - Branch from `dev` and open pull requests into `dev`, the integration branch. `main` only receives releases.
 - Releases are pull requests from `dev` into `main`.
