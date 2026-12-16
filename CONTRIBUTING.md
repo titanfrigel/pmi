@@ -11,6 +11,7 @@ If `pnpm --filter @pmi/mobile android` fails in `expo-modules-core:buildCMakeDeb
 ## Workflow
 
 - When you start working on an issue, move it to "In progress" on the GitHub Projects board if it is not there already.
+- When its pull request is merged into `dev`, move the issue to "Done" on the board, and leave the issue open: it closes when the release reaches `main`.
 - Work on a feature branch named `<type>/<short-topic>`, where `<type>` is a Conventional Commit type (`feat`, `fix`, `docs`, `chore`, ...), for example `feat/wish-form`.
 - Branch from `dev` and open pull requests into `dev`, the integration branch. `main` only receives releases.
 - Releases are pull requests from `dev` into `main`.
@@ -21,6 +22,8 @@ If `pnpm --filter @pmi/mobile android` fails in `expo-modules-core:buildCMakeDeb
 ## Commits
 
 Use [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): summary`, for example `feat(api): add wish endpoint` or `fix(domain): break ties by seed`. Keep commits small and single-purpose.
+
+End the commit message with a `Closes #<issue>` footer when the commit finishes an issue. Pull requests are squash-merged with their commit messages, so the footer reaches `main` with the release and GitHub closes the issue then. A `Closes` line only in the pull request description is lost in the squash.
 
 ## Language
 
