@@ -4,7 +4,10 @@ pre-commit:
   jobs:
     - name: secrets
       run: node scripts/hooks/gitleaks-staged.mjs
+    # No glob: Biome picks the files it handles from biome.json, as `pnpm check` does in CI (SVG and HTML included).
     - name: biome
-      glob: "*.{js,mjs,cjs,ts,tsx,json,jsonc,css}"
       run: pnpm exec biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
       stage_fixed: true
+    - name: markdown
+      glob: "*.md"
+      run: pnpm exec markdownlint-cli2 {staged_files}
