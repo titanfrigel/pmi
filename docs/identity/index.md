@@ -1,6 +1,6 @@
 # School identity
 
-Gale Institute is the fictional engineering school behind the international mobility platform. This page records its name, its story, its tone of voice and its logo ([FR-1](../product/requirements.md)). Colours and typography are described separately, and the whole identity is summed up in the style guide.
+Gale Institute is the fictional engineering school behind the international mobility platform. This page records its name, its story, its tone of voice and its logo ([FR-1](../product/requirements.md)). Colours and typography have [their own page](./colour-and-type.md), and the whole identity is summed up in the style guide.
 
 It is an educational project: every partnership is fictional, and nothing here refers to an existing school.
 
