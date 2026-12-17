@@ -53,6 +53,7 @@ See the architecture overview for the layers:
 
 - Conventional Commits.
 - When work on an issue's task starts, set the issue to "In progress" on the GitHub Projects board (project 3, owner `titanfrigel`) if it is not already.
+- When the pull request is merged into `dev`, set the issue to "Done" on the board and leave it open; issues close when the release reaches `main`, through a `Closes #<issue>` footer in the commit message (not only in the pull request description).
 - Feature branches `<type>/<short-topic>` from `dev`; PRs into `dev`; release PRs `dev` → `main`.
 - Layer rules in `docs/architecture/overview.md` are enforced in CI; do not bypass them.
 - Update docs in the same change as the code. ADRs are append-only.
