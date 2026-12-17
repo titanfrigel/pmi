@@ -1,6 +1,6 @@
 ---
-status: proposed
-date: 2026-12-16
+status: accepted
+date: 2026-12-17
 packages: ["@pmi/design-tokens", tailwindcss, "@tailwindcss/vite", radix-ui, class-variance-authority, clsx, tailwind-merge, tw-animate-css, lucide-react, "@fontsource-variable/inter", "@fontsource-variable/space-grotesk", uniwind, "@rn-primitives/slot", "@rn-primitives/portal", "@rn-primitives/label", "@rn-primitives/dialog", "@rn-primitives/select", "@rn-primitives/checkbox", "@rn-primitives/radio-group", "@rn-primitives/separator", lucide-react-native, react-native-svg, expo-font, "@expo-google-fonts/inter", "@expo-google-fonts/space-grotesk"]
 ---
 
@@ -34,6 +34,8 @@ Two questions need one answer: where the tokens live and how each app reads them
 Package health on 2026-12-16 (latest stable version, weekly downloads): `tailwindcss` 4.3.5, ~201M; `@tailwindcss/vite` 4.3.5, ~78M; `radix-ui` 1.8.4, ~31M; `class-variance-authority` 0.7.1, ~93M; `clsx` 2.1.1, ~188M; `tailwind-merge` 3.7.3, ~126M; `tw-animate-css` 1.5.0, ~54M; `lucide-react` 1.93.0, ~152M; `@fontsource-variable/inter` 5.3.2, ~16M; `@fontsource-variable/space-grotesk` 5.3.1, ~1.4M; `uniwind` 1.14.1, ~1.7M; `@rn-primitives/slot` 1.5.2, ~1.1M; `@rn-primitives/portal` 1.5.3, ~0.9M; `lucide-react-native` 1.93.0, ~4.1M; `react-native-svg` 15.16.2, ~15M; `expo-font` 58.0.12, ~18M; `@expo-google-fonts/inter` 0.4.3, ~2M; `@expo-google-fonts/space-grotesk` 0.4.1, ~0.3M; `nativewind` 4.2.7, ~2.8M; `@expo/ui` 58.1.2, ~7.8M.
 
 ## Decision outcome
+
+Accepted on 17 December 2026 by the team: titanfrigel and michelguillaume approved it, proposed by AntoninMiranda.
 
 Chosen: Tailwind CSS 4 on both apps, shadcn/ui on web, React Native Reusables with Uniwind on Android, fed by a shared tokens package.
 
