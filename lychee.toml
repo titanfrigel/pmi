@@ -11,6 +11,8 @@ exclude = [
   '^https://titanfrigel\.github\.io/pmi',
   '^https://github\.com/titanfrigel/pmi/actions/workflows/.*/badge\.svg',
 ]
+# VitePress publishes docs/public/ at the site root: a PDF linked from docs/<path>/ lives in docs/public/<path>/.
+remap = ['^(file://.*/docs)/(.+\.pdf)$ $1/public/$2']
 include_fragments = "full"
 max_retries = 3
 accept = ["200..=299", "429"]
