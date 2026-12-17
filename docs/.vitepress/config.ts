@@ -19,6 +19,7 @@ export default defineConfig({
     ],
     sidebar: [
       { text: "Product", items: [{ text: "Requirements", link: "/product/requirements" }] },
+      { text: "Identity", items: [{ text: "School identity", link: "/identity/" }] },
       {
         text: "Architecture",
         items: [{ text: "Architecture overview", link: "/architecture/overview" }],
