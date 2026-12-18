@@ -1,0 +1,422 @@
+<!doctype html>
+<!--
+  Source of docs/public/identity/gale-style-guide.pdf, two A4 pages.
+  Regenerate: open this file in Chrome or Edge, print to PDF, paper A4, margins none,
+  background graphics on, headers and footers off.
+  Layout follows the mockups: an ink band opens each page, white cards on surface.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gale Institute style guide</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, Arial, sans-serif;
+        font-size: 9.5pt;
+        line-height: 1.45;
+        color: #10233f;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      h1,
+      h2,
+      .display {
+        font-family: "Space Grotesk", Arial, sans-serif;
+        font-weight: 700;
+      }
+      p {
+        margin: 0 0 2mm;
+      }
+      ul {
+        margin: 0;
+        padding-left: 4.5mm;
+      }
+      li {
+        margin-bottom: 1mm;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      code {
+        font-family: inherit;
+        font-weight: 600;
+      }
+      .page {
+        width: 210mm;
+        height: 297mm;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background: #e9eef5;
+        page-break-after: always;
+      }
+      .notice {
+        flex: none;
+        background: #ffedd5;
+        color: #7c2d12;
+        font-size: 8pt;
+        text-align: center;
+        padding: 2mm 10mm;
+      }
+      .band {
+        flex: none;
+        position: relative;
+        overflow: hidden;
+        background: #10233f;
+        color: #ffffff;
+        padding: 0 14mm 8mm;
+      }
+      .band-top {
+        height: 17mm;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 0.3mm solid rgb(255 255 255 / 0.12);
+        margin: 0 -14mm 7mm;
+        padding: 0 14mm;
+      }
+      .band-top img {
+        height: 9mm;
+      }
+      .band-top span {
+        color: #cbd5e1;
+        font-weight: 500;
+      }
+      .band-text {
+        position: relative;
+        max-width: 112mm;
+      }
+      .band-eyebrow {
+        display: block;
+        font-size: 8.5pt;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #fdba74;
+        margin-bottom: 2mm;
+      }
+      h1 {
+        margin: 0 0 2.5mm;
+        font-size: 30pt;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+      .band-lead {
+        margin: 0;
+        font-size: 11pt;
+        color: #ffffff;
+      }
+      .motif {
+        position: absolute;
+        right: 0;
+        top: 24mm;
+        width: 78mm;
+        height: 36mm;
+      }
+      main {
+        flex: 1;
+        padding: 6mm 14mm 0;
+        display: grid;
+        gap: 3.5mm;
+        align-content: start;
+      }
+      section {
+        background: #ffffff;
+        border-radius: 4mm;
+        padding: 5.5mm 6.5mm;
+      }
+      h2 {
+        margin: 0 0 3mm;
+        font-size: 15pt;
+        line-height: 1.2;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6mm;
+        align-items: start;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5mm;
+        margin-top: 3mm;
+      }
+      .tile {
+        background: #f1f5f9;
+        border-radius: 2.5mm;
+        padding: 2.5mm 3mm;
+      }
+      .tile span {
+        display: block;
+        font-size: 7.5pt;
+        color: #475569;
+        line-height: 1.3;
+      }
+      .tile strong {
+        display: block;
+        font-family: "Space Grotesk", Arial, sans-serif;
+        font-size: 16pt;
+        line-height: 1.2;
+      }
+      .specimen {
+        font-size: 26pt;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        margin-bottom: 2mm;
+      }
+      .specimen-text {
+        font-size: 11pt;
+        color: #475569;
+      }
+      .voice {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3mm;
+        margin-top: 1mm;
+      }
+      .voice-col {
+        border-radius: 2.5mm;
+        padding: 3mm 3.5mm;
+      }
+      .voice-do {
+        background: #fff7ed;
+      }
+      .voice-dont {
+        background: #f1f5f9;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 8pt;
+        font-weight: 600;
+        border-radius: 99px;
+        padding: 0.6mm 2.5mm;
+        margin-bottom: 2mm;
+      }
+      .badge-icon {
+        width: 3mm;
+        height: 3mm;
+        margin-right: 1mm;
+        vertical-align: -0.5mm;
+      }
+      .badge-do {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .badge-dont {
+        background: #fee2e2;
+        color: #b91c1c;
+      }
+      .voice-col p {
+        margin-bottom: 1.8mm;
+      }
+      .examples {
+        display: grid;
+        grid-template-columns: 1fr 36mm;
+        gap: 6mm;
+        align-items: start;
+      }
+      .shot {
+        border-radius: 2.5mm;
+        border: 0.3mm solid #cbd5e1;
+      }
+      figure {
+        margin: 0;
+      }
+      figcaption {
+        font-size: 8.5pt;
+        color: #475569;
+        margin-top: 2mm;
+      }
+      .columns {
+        columns: 2;
+        column-gap: 8mm;
+      }
+      .band-slim {
+        padding-bottom: 0;
+      }
+      .band-slim .band-top {
+        border-bottom: 0;
+        margin-bottom: 0;
+      }
+      footer {
+        padding: 4mm 14mm 6mm;
+        font-size: 7.5pt;
+        color: #334155;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="notice">Educational project: fictional partnerships · « Projet pédagogique : partenariats fictifs »</div>
+      <header class="band">
+        <div class="band-top">
+          <img src="../logos/gale-logo-full-reverse.svg" alt="Gale Institute" />
+          <span>Style guide</span>
+        </div>
+        <svg class="motif" viewBox="0 0 300 140" aria-hidden="true">
+          <g stroke="#ffffff" stroke-opacity="0.25" stroke-width="2">
+            <line x1="20" y1="20" x2="280" y2="80" />
+            <line x1="20" y1="53" x2="280" y2="20" />
+            <line x1="20" y1="87" x2="280" y2="120" />
+            <line x1="20" y1="120" x2="280" y2="53" />
+          </g>
+          <g fill="#ffffff" fill-opacity="0.35">
+            <circle cx="20" cy="20" r="7" />
+            <circle cx="20" cy="53" r="7" />
+            <circle cx="20" cy="87" r="7" />
+            <circle cx="20" cy="120" r="7" />
+          </g>
+          <g fill="#fb923c">
+            <circle cx="280" cy="20" r="7" />
+            <circle cx="280" cy="53" r="7" />
+            <circle cx="280" cy="87" r="7" />
+            <circle cx="280" cy="120" r="7" />
+          </g>
+        </svg>
+        <div class="band-text">
+          <span class="band-eyebrow">Gale Institute identity</span>
+          <h1>Find your place.</h1>
+          <p class="band-lead">The logo, colours and type of the school, and how to use them on the web and on Android.</p>
+        </div>
+      </header>
+      <main>
+        <section>
+          <h2>Logo</h2>
+          <div class="two" style="grid-template-columns: 0.9fr 1.1fr">
+            <img src="../logo-specimen.svg" alt="Gale Institute logo, full and compact, on white and on navy" />
+            <div>
+              <p>
+                The mark draws a stable matching: three students joined to three universities, and no pair that would
+                rather swap. The name nods to the Gale-Shapley algorithm.
+              </p>
+              <ul>
+                <li>Navy on light backgrounds, reverse on navy. No other colours, no effects.</li>
+                <li>At least 16 px for the mark, 120 px wide for the full logo.</li>
+                <li>Clear space: half the mark's height on every side.</li>
+                <li>Read as "Gale Institute"; decorative next to the written name.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section>
+          <h2>Colour</h2>
+          <div class="two" style="grid-template-columns: 1.25fr 1fr">
+            <img src="../palette.svg" alt="Colour palette with names and hex values" />
+            <div>
+              <p>
+                Navy <code>ink</code> and orange <code>accent</code> on a blue-grey <code>surface</code>. Pages are
+                never plain white, and each one opens on an <code>ink</code> band. One orange action per view.
+              </p>
+              <p>Colour never carries meaning alone: a word, an icon or a number goes with it.</p>
+              <div class="tiles">
+                <div class="tile"><span>Text on page</span><strong>13.5:1</strong></div>
+                <div class="tile"><span>White on orange</span><strong>5.2:1</strong></div>
+                <div class="tile"><span>Focus ring</span><strong>4.4:1</strong></div>
+              </div>
+              <p style="margin: 2mm 0 0; font-size: 8pt; color: #475569">
+                Every pair used meets WCAG 2.2 AA: 4.5:1 for text, 3:1 for focus and controls.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section>
+          <h2>Accessibility</h2>
+          <ul class="columns">
+            <li>Touch targets of at least 44 × 44 px on the web and 48 × 48 dp on Android.</li>
+            <li>Visible focus: 3 px orange ring with 2 px offset, light orange on navy.</li>
+            <li>Every field has a visible label; errors sit under their field, start with "Error" and suggest a fix.</li>
+            <li>The map always has an equivalent list view. Layouts hold at 200 % zoom.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <div class="page">
+      <div class="notice">Educational project: fictional partnerships · « Projet pédagogique : partenariats fictifs »</div>
+      <header class="band band-slim">
+        <div class="band-top">
+          <img src="../logos/gale-logo-full-reverse.svg" alt="Gale Institute" />
+          <span>Style guide</span>
+        </div>
+      </header>
+      <main>
+        <section>
+          <h2>Type</h2>
+          <div class="two">
+            <div>
+              <div class="display specimen">Your five wishes</div>
+              <div class="specimen-text">Wishes are open until 15 March at 18:00.</div>
+            </div>
+            <ul>
+              <li><strong>Space Grotesk 700</strong> for titles, key figures and rank numbers.</li>
+              <li><strong>Inter 400 to 700</strong> for body text, buttons, fields and labels.</li>
+              <li>Body 16 px on the web, nothing under 12 px, sizes in sp on Android.</li>
+              <li>Both under the SIL Open Font License 1.1.</li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <h2>Tone of voice: clear, warm and straight</h2>
+          <p>
+            We talk to students as adults who make an important choice, and to administrators as colleagues. Second
+            person, active voice, short sentences. Always say why, and give the next step with its date. No jargon in the
+            student area, no emoji, no exclamation marks.
+          </p>
+          <div class="voice">
+            <div class="voice-col voice-do">
+              <span class="badge badge-do"><svg class="badge-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>Say</span>
+              <p>Wishes close on 15 March at 18:00.</p>
+              <p>You met every threshold: only the score made the difference.</p>
+              <p>Something wrong? Tell the international office.</p>
+            </div>
+            <div class="voice-col voice-dont">
+              <span class="badge badge-dont"><svg class="badge-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>Not</span>
+              <p>Don't miss the deadline!!!</p>
+              <p>Unfortunately you were not selected.</p>
+              <p>Error 422: invalid profile.</p>
+            </div>
+          </div>
+        </section>
+        <section>
+          <h2>In the apps</h2>
+          <div class="examples">
+            <figure>
+              <img
+                class="shot"
+                src="../examples/web-home.png"
+                alt="Web home page with the notice band, the navy header, the title and an orange primary button"
+              />
+              <figcaption>
+                Web home: the notice, an <code>ink</code> band with the pairs motif, one orange action and the three
+                steps of the year.
+              </figcaption>
+            </figure>
+            <figure>
+              <img
+                class="shot"
+                src="../examples/android-result.png"
+                alt="Android result screen with the result, the reason and a Confirm my place button"
+              />
+              <figcaption>Android result: the answer, then why, then what to do and by when.</figcaption>
+            </figure>
+          </div>
+        </section>
+      </main>
+      <footer>Fonts: Space Grotesk by Florian Karsten, Inter by Rasmus Andersson, SIL OFL 1.1.</footer>
+    </div>
+  </body>
+</html>
