@@ -85,7 +85,9 @@ The API and the web app run as one Render web service; the database is on Neon (
 | `ANDROID_UPLOAD_STORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD` | secrets | `build-android` | Keystore password, key alias and key password |
 | `EXPO_PUBLIC_API_URL` | variable | `build-android` | API URL compiled into the APK, for example the Render service URL |
 
-Without the keystore secrets, the APK is signed with the debug key and CI shows a warning. To create the upload keystore, with the JDK's `keytool`:
+Without the keystore secrets, the APK is signed with the debug key and CI shows a warning. This is the current setup, and it is accepted for the demo: the APK is installed directly, not through a store. Moving to an upload key later means uninstalling the app before installing the new build, because Android refuses an update signed with another key.
+
+To create the upload keystore, with the JDK's `keytool`:
 
 ```sh
 keytool -genkeypair -v -keystore upload.keystore -alias upload -keyalg RSA -keysize 2048 -validity 10000
