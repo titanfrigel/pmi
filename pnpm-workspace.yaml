@@ -11,3 +11,9 @@ allowBuilds:
   esbuild: true
   lefthook: true
   "@parcel/watcher": false
+
+# Advisories that do not apply to this project; remove each one when its package can be upgraded.
+auditConfig:
+  ignoreGhsas:
+    # plist < 5.0.1, binary parser: plist 3.1.1 has no binary parser, and only Expo's iOS build tooling uses it.
+    - GHSA-rwwr-mcmf-whxp
