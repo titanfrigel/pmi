@@ -1,7 +1,7 @@
 # Rules engine and assignment algorithms: design
 
 - Date: 2026-12-23
-- Status: awaiting approval
+- Status: approved on 2026-12-23
 - Issue: [#4 (M3)](https://github.com/titanfrigel/pmi/issues/4), due 2027-01-08
 - Requirements: FR-10 to FR-15, NFR-1, NFR-6; prepares FR-20 and FR-22 to FR-25 ([requirements](../product/requirements.md))
 - Decisions it builds on: [ADR 0011](../adr/0011-rules-engine-representation.md), [ADR 0012](../adr/0012-assignment-algorithms.md), [ADR 0014](../adr/0014-architecture-style.md)
