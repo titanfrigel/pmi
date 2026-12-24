@@ -8,3 +8,4 @@ export {
   checkRuleConfiguration,
   type RuleConfiguration,
 } from "./rules/configuration.ts";
+export { type Evaluation, evaluateStudent, type FailedThreshold } from "./rules/evaluate.ts";
