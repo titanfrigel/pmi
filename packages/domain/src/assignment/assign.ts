@@ -10,7 +10,7 @@ import { boston } from "./boston.ts";
 import { galeShapley } from "./gale-shapley.ts";
 import type { Algorithm, Market, Matching } from "./market.ts";
 import { countMetrics, type RunMetrics } from "./metrics.ts";
-import { explainMissedWish, type MissedWish, type Outcome } from "./reasons.ts";
+import { type Admitted, explainMissedWish, type MissedWish } from "./reasons.ts";
 
 /** Raise it whenever a code change alters a result, so that old runs can be told apart. */
 export const ENGINE_VERSION = 1;
@@ -53,15 +53,19 @@ export function assignStudents(
   const candidacies = evaluateWishes(normalised, configuration);
   const market = buildMarket(normalised, candidacies, tieBreaks);
   const matching = algorithms[algorithm](market);
-  const outcomes = findOutcomes(market, matching, candidacies);
+  const admitted = findAdmitted(market, matching, candidacies);
 
   const assignments = normalised.cohort.students.map(({ id, wishes }) => {
     const destinationId = matching.get(id) ?? null;
     const wishRank = destinationId === null ? null : wishes.indexOf(destinationId) + 1;
     const missed = wishRank === null ? wishes : wishes.slice(0, wishRank - 1);
     const missedWishes = missed.map((wish, index) => {
-      const { evaluation, applicant } = known(candidacies.get(wish)?.get(id));
-      const reason = explainMissedWish(evaluation, applicant, known(outcomes.get(wish)), tieBreaks);
+      const reason = explainMissedWish(
+        known(candidacies.get(wish)?.get(id)),
+        index + 1,
+        { seats: known(market.seats.get(wish)), admitted: known(admitted.get(wish)) },
+        tieBreaks,
+      );
       return { destinationId: wish, wishRank: index + 1, reason };
     });
     return { studentId: id, destinationId, wishRank, missedWishes };
@@ -115,20 +119,21 @@ function buildMarket(
   };
 }
 
-function findOutcomes(
+/** The students each destination admitted, best first. */
+function findAdmitted(
   market: Market,
   matching: Matching,
   candidacies: Candidacies,
-): Map<string, Outcome> {
+): Map<string, Admitted[]> {
   return new Map(
     [...market.rankings].map(([destinationId, ranking]) => {
-      const admitted = ranking.filter((student) => matching.get(student) === destinationId);
-      const lastAdmitted = candidacies.get(destinationId)?.get(admitted.at(-1) ?? "")?.applicant;
-      const rounds = admitted.map(
-        (student) => known(market.wishes.get(student)).indexOf(destinationId) + 1,
-      );
-      const seats = known(market.seats.get(destinationId));
-      return [destinationId, { seats, lastAdmitted, lastRound: Math.max(0, ...rounds) }];
+      const admitted = ranking
+        .filter((student) => matching.get(student) === destinationId)
+        .map((student) => ({
+          applicant: known(candidacies.get(destinationId)?.get(student)).applicant,
+          round: known(market.wishes.get(student)).indexOf(destinationId) + 1,
+        }));
+      return [destinationId, admitted];
     }),
   );
 }

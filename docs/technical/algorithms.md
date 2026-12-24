@@ -42,20 +42,33 @@ Three destinations with one seat each:
 
 Every run counts its blocking pairs. A student and a destination form one when the student is eligible there, prefers it to what they got, and the destination has a free seat or admitted someone it ranks lower. In the example, Boston leaves one: s2 and Y. Gale-Shapley always leaves 0.
 
-The check shares no code with the algorithms. Tests compare all three with an exhaustive search on 300 small random markets.
+The check shares no code with the algorithms. On 300 small random markets, tests compare Gale-Shapley and the check with an exhaustive search, and Boston with a separate step-by-step version.
+
+## Reasons for missed wishes
+
+A student gets one reason for each wish ranked above the one they obtained. No reason names another student.
+
+| Reason | When | What it gives |
+|---|---|---|
+| `threshold` | The student is not eligible | Each failed threshold, with the value and the limit |
+| `no_seats` | The destination offers no seats | |
+| `score` | Everyone admitted ranks above the student | Both scores, and the tie-break that decided when they are equal |
+| `earlier_round` | Boston only: the student ranks above someone admitted, but the last seat went before they applied | Both scores and that round |
+| `same_round` | Boston only: the student ranks above someone admitted earlier, but lost the last seat to a better-ranked student in their own round | The round, both scores for that round, and the tie-break that decided when they are equal |
 
 ## Complexity
 
-For *n* students with *w* wishes each, and at most *q* seats per destination:
+For *n* students with *w* wishes each, at most *q* seats per destination, and a configuration of *c* criteria and bonuses:
 
 | Step | Time |
 |---|---|
+| Scoring all wishes | O(nwc) |
 | Ranking all applicants | O(nw log n) |
 | Gale-Shapley | O(nwq): each wish is proposed at most once, and inserted among the students held |
 | Boston | O(nw²): each of the *w* rounds reads the rankings |
 | Stability check | O(nw²) |
 
-With five wishes and at most 20 seats, *w* and *q* are small constants, and ranking dominates.
+With five wishes and at most 20 seats, *w*, *q* and *c* are small constants, so ranking grows fastest with the number of students. For 1,000 students, scoring still takes most of the time.
 
 ## Comparison
 
@@ -63,7 +76,7 @@ With five wishes and at most 20 seats, *w* and *q* are small constants, and rank
 
 - 1,000 students with five wishes each, and 100 destinations with 1,100 seats in total, 3 to 20 each. More selective destinations have fewer seats and higher requirements.
 - **Balanced:** wishes are spread evenly over all destinations.
-- **Oversubscribed:** 70% of the wishes go to 10 popular destinations.
+- **Oversubscribed:** 70% of the wishes go to 10 popular destinations, spread from the most selective to the least.
 - Seed 1, and the example configuration of the tests.
 - The time covers input checks, scoring, ranking, assignment, reasons and metrics, on the GitHub Actions runner that checks every pull request (`ubuntu-latest`). NFR-1 allows 5 seconds.
 

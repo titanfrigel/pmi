@@ -169,7 +169,7 @@ Both implement one interface: wishes, ranked applicants and seats in; one destin
 - **Gale-Shapley (student-proposing):** each student applies to their best remaining wish; a destination holds its best-ranked applicants up to its seats and rejects the rest, who apply to their next wish.
 - **Boston:** in round *k*, every unassigned student applies to their *k*-th wish; destinations admit by rank within the seats left, and admissions are final. An ineligible wish uses up its round. **(call)**
 
-With *n* students, *w* wishes each and *d* destinations, ranking costs O(nw log n) and dominates both algorithms.
+With *n* students, *w* wishes each and *d* destinations, ranking costs O(nw log n) and grows faster than both algorithms.
 
 ### Stability check
 
@@ -193,9 +193,10 @@ For every wish ranked above the one obtained, or every wish when unassigned:
 | `threshold` | The student is not eligible | Each failed threshold with the value and the limit |
 | `score` | Everyone admitted ranks above the student | The student's score and the last admitted student's score; when they are equal, the tie-break that decided |
 | `earlier_round` | Boston only: the student ranks above someone admitted, but the seats were filled in an earlier round | Both scores and the round in which the last seat was filled |
+| `same_round` | Boston only: the student ranks above someone admitted earlier, but lost the last seat to a better-ranked student in their own round | The round, the student's score, the score of the last student admitted in that round, and the tie-break when they are equal |
 | `no_seats` | The destination offers no seats | None |
 
-`earlier_round` and `no_seats` are not in FR-20, but without them some explanations would be false. No reason names another student. **(call)**
+`earlier_round`, `same_round` and `no_seats` go beyond FR-20 as first written, but without them some explanations would be false. `same_round` was added on 2026-12-24, when a review found the case. No reason names another student. **(call)**
 
 ## Storage
 

@@ -1,9 +1,36 @@
 import { describe, expect, it } from "vitest";
-import { market, referenceMarket } from "../testing/markets.ts";
+import { market, randomMarket, referenceMarket } from "../testing/markets.ts";
 import { boston } from "./boston.ts";
+import type { Market, Matching } from "./market.ts";
 import { findBlockingPairs } from "./stability.ts";
 
+/** The definition, one application at a time: everyone's first wish, then second, and so on. */
+function bostonByHand({ wishes, rankings, seats }: Market): Matching {
+  const obtained = new Map<string, string | null>([...wishes.keys()].map((id) => [id, null]));
+  for (const round of [0, 1, 2]) {
+    const applications = [...wishes].flatMap(([student, own]) => {
+      const destination = own[round];
+      const position = destination ? (rankings.get(destination)?.indexOf(student) ?? -1) : -1;
+      return destination && position >= 0 && obtained.get(student) === null
+        ? [{ student, destination, position }]
+        : [];
+    });
+    for (const one of applications.sort((a, b) => a.position - b.position)) {
+      const taken = [...obtained.values()].filter((id) => id === one.destination).length;
+      if (taken < (seats.get(one.destination) ?? 0)) obtained.set(one.student, one.destination);
+    }
+  }
+  return obtained;
+}
+
 describe("boston", () => {
+  it("follows its definition on random markets", () => {
+    for (let seed = 1; seed <= 300; seed++) {
+      const random = randomMarket(seed);
+      expect(boston(random), `seed ${seed}`).toEqual(bostonByHand(random));
+    }
+  });
+
   it("never takes a seat back, which can leave a blocking pair", () => {
     const matching = boston(referenceMarket);
     expect(Object.fromEntries(matching)).toEqual({ s1: "X", s2: null, s3: "Y" });
