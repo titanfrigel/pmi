@@ -20,7 +20,7 @@ A destination has requirements on the same criteria (for example `gpa: 3`) and t
 
 ## Configuration format
 
-A configuration is one JSON document. The complete standard one is [`data/rule-configurations/standard.json`](https://github.com/titanfrigel/pmi/blob/dev/data/rule-configurations/standard.json). This shorter example is commented; the comments are not allowed in a real document.
+A configuration is one JSON document. The complete standard one is `data/rule-configurations/standard.json` in the repository. This shorter example is commented; the comments are not allowed in a real document.
 
 ```jsonc
 {
