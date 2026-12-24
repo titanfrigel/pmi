@@ -242,7 +242,8 @@ Decisions are recorded as ADRs; see the [decision index](../adr/README.md).
 |---|---|---|
 | `packages/domain` | Nothing outside itself (standard library only) | `apps/*`, `packages/api-client`, any framework or I/O package |
 | `apps/api` application layer | `packages/domain` | API adapters, Fastify, Drizzle, Better Auth, Expo |
-| `apps/api` adapters | Application layer, `packages/domain`, infrastructure packages | Other adapters' internals |
+| `apps/api` contracts (document schemas) | `packages/domain`, Zod | Application layer, adapters, Fastify, Drizzle |
+| `apps/api` adapters | Application layer, contracts, `packages/domain`, infrastructure packages | Other adapters' internals |
 | `apps/web`, `apps/mobile` | `packages/api-client`, `packages/design-tokens`, `packages/domain` types only | `apps/api`, each other |
 | `packages/api-client` | Generated types, `openapi-fetch` | `apps/*`, `packages/domain` |
 | `packages/design-tokens` | Nothing outside itself | `apps/*`, any other package |

@@ -41,7 +41,7 @@ Web platform and native Android app for a fictional engineering school that assi
 
 See the architecture overview for the layers:
 
-- `apps/api`: Fastify API; `application` (use cases, ports) and `adapters` (HTTP, persistence, auth, push, import).
+- `apps/api`: Fastify API; `application` (use cases, ports), `contracts` (document schemas) and `adapters` (HTTP, persistence, auth, push, import).
 - `apps/web`: Vite + React SPA, feature folders.
 - `apps/mobile`: Expo Android app, feature folders.
 - `packages/domain`: pure domain (rules engine, algorithms, stability checker, generator); no I/O dependencies.
