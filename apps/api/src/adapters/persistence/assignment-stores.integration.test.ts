@@ -1,14 +1,10 @@
-import {
-  type AssignmentInput,
-  assignStudents,
-  contentHash,
-  ENGINE_VERSION,
-  type RuleConfiguration,
-} from "@pmi/domain";
+import { type AssignmentInput, assignStudents, contentHash, ENGINE_VERSION } from "@pmi/domain";
 import { eq } from "drizzle-orm";
 import type { PgTable } from "drizzle-orm/pg-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { replayRun, runAssignment } from "../../application/assignment-runs.ts";
 import type { NewAssignmentRun } from "../../application/ports/assignment-runs.ts";
+import { sampleConfiguration, sampleInput } from "../../testing/assignment.ts";
 import { createAssignmentRunStore } from "./assignment-run-store.ts";
 import { createDatabase, type Database } from "./database.ts";
 import { runMigrations } from "./migrate.ts";
@@ -19,36 +15,8 @@ const url = process.env.DATABASE_URL;
 const poolOptions = { onIdleClientError: () => {} };
 const unknownId = "00000000-0000-4000-8000-000000000000";
 
-const configuration: RuleConfiguration = {
-  formatVersion: 1,
-  criteria: [
-    {
-      key: "gpa",
-      label: "GPA",
-      scale: { zeroAt: 0.5, hundredAt: 4 },
-      default: 0,
-      weight: 1,
-      threshold: 2.25,
-    },
-  ],
-  bonuses: [],
-  tieBreaks: ["gpa"],
-};
-
-const input = (cohortId: string): AssignmentInput => ({
-  cohort: {
-    id: cohortId,
-    seed: "seed",
-    students: [
-      { id: "s1", attributes: { gpa: 3.35 }, wishes: ["x"] },
-      { id: "s2", attributes: { gpa: 3.1 }, wishes: ["x"] },
-    ],
-  },
-  destinations: [{ id: "x", seats: 1, requirements: { gpa: 2.7 }, tags: {} }],
-});
-
 function newRun(configurationVersionId: string, runInput: AssignmentInput): NewAssignmentRun {
-  const result = assignStudents(runInput, configuration, "boston");
+  const result = assignStudents(runInput, sampleConfiguration, "boston");
   return {
     configurationVersionId,
     input: runInput,
@@ -74,19 +42,19 @@ describe.skipIf(url === undefined)("assignment stores (integration)", () => {
   afterAll(() => database?.close());
 
   it("reads a configuration version back as it was saved", async () => {
-    const created = await configurations().create("Standard", configuration);
-    expect(created).toMatchObject({ version: 1, document: configuration });
+    const created = await configurations().create("Standard", sampleConfiguration);
+    expect(created).toMatchObject({ version: 1, document: sampleConfiguration });
     expect(await configurations().getVersion(created.id)).toEqual(created);
     expect(await configurations().getVersion(unknownId)).toBeNull();
   });
 
   it("numbers simultaneous versions without losing any", async () => {
-    const { configurationId } = await configurations().create("Busy", configuration);
+    const { configurationId } = await configurations().create("Busy", sampleConfiguration);
     const versions = await Promise.all(
       Array.from({ length: 10 }, (_, weight) =>
         configurations().addVersion(configurationId, {
-          ...configuration,
-          criteria: configuration.criteria.map((one) => ({ ...one, weight: weight + 1 })),
+          ...sampleConfiguration,
+          criteria: sampleConfiguration.criteria.map((one) => ({ ...one, weight: weight + 1 })),
         }),
       ),
     );
@@ -95,12 +63,12 @@ describe.skipIf(url === undefined)("assignment stores (integration)", () => {
   });
 
   it("adds no version to an unknown configuration", async () => {
-    expect(await configurations().addVersion(unknownId, configuration)).toBeNull();
+    expect(await configurations().addVersion(unknownId, sampleConfiguration)).toBeNull();
   });
 
   it("reads a run back as it was saved, with the same hashes", async () => {
-    const version = await configurations().create("Standard", configuration);
-    const saved = await runs().save(newRun(version.id, input(version.id)));
+    const version = await configurations().create("Standard", sampleConfiguration);
+    const saved = await runs().save(newRun(version.id, sampleInput(version.id)));
     const read = await runs().get(saved.id);
     expect(read).toEqual(saved);
     expect(contentHash(read?.input)).toBe(saved.inputHash);
@@ -109,8 +77,8 @@ describe.skipIf(url === undefined)("assignment stores (integration)", () => {
   });
 
   it("stores the input once for two runs on the same input", async () => {
-    const version = await configurations().create("Standard", configuration);
-    const run = newRun(version.id, input(version.id));
+    const version = await configurations().create("Standard", sampleConfiguration);
+    const run = newRun(version.id, sampleInput(version.id));
     const [first, second] = [await runs().save(run), await runs().save(run)];
     expect(second.id).not.toBe(first.id);
     const stored = await database.db
@@ -120,9 +88,30 @@ describe.skipIf(url === undefined)("assignment stores (integration)", () => {
     expect(stored).toHaveLength(1);
   });
 
+  it("replays a run after its destination changed", async () => {
+    const version = await configurations().create("Standard", sampleConfiguration);
+    const current = sampleInput(version.id);
+    const deps = {
+      configurations: configurations(),
+      runs: runs(),
+      cohorts: { load: async () => current },
+      clock: performance,
+    };
+    const run = await runAssignment(deps, {
+      configurationVersionId: version.id,
+      cohortId: version.id,
+      algorithm: "gale-shapley",
+    });
+    for (const destination of current.destinations) destination.seats = 2;
+    expect(await replayRun(deps, run.id)).toMatchObject({
+      matches: true,
+      storedHash: run.resultHash,
+    });
+  });
+
   it("refuses to change or delete versions, inputs and runs", async () => {
-    const version = await configurations().create("Standard", configuration);
-    const run = await runs().save(newRun(version.id, input(version.id)));
+    const version = await configurations().create("Standard", sampleConfiguration);
+    const run = await runs().save(newRun(version.id, sampleInput(version.id)));
     const refusal = (table: string) => ({
       cause: expect.objectContaining({ message: `${table} rows are immutable` }),
     });
