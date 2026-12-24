@@ -14,7 +14,7 @@ packages: []
 
 - The comparison of the two algorithms must say something (FR-13, FR-14).
 - The administration must be able to maintain and explain the rules (FR-10, FR-15).
-- Every number in the destination dataset, including its minimum levels, must be used.
+- The minimum levels in the destination dataset must be used, including local languages.
 - An old run must replay exactly (NFR-6).
 - The database is on a free plan with limited storage.
 
