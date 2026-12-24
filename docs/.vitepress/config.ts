@@ -36,6 +36,7 @@ export default defineConfig({
         items: [
           { text: "Overview", link: "/technical/" },
           { text: "Rules engine", link: "/technical/rules-engine" },
+          { text: "Assignment algorithms", link: "/technical/algorithms" },
           { text: "External services", link: "/technical/external-services" },
         ],
       },
