@@ -5,7 +5,7 @@ export default defineConfig({
   description: "Documentation of a fictional engineering school's international mobility platform",
   lang: "en",
   base: "/pmi/",
-  srcExclude: ["plans/**", "subject/**"],
+  srcExclude: ["plans/**", "specs/**", "subject/**"],
   // The ADR index keeps its GitHub-friendly README.md name in the repository.
   rewrites: { "adr/README.md": "adr/index.md" },
   cleanUrls: true,
@@ -34,6 +34,7 @@ export default defineConfig({
         text: "Technical documentation",
         items: [
           { text: "Overview", link: "/technical/" },
+          { text: "Rules engine", link: "/technical/rules-engine" },
           { text: "External services", link: "/technical/external-services" },
         ],
       },

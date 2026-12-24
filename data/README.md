@@ -1,10 +1,15 @@
-# Destination dataset
+# Data
+
+- `universities.csv`: the destination dataset, described below.
+- `rule-configurations/standard.json`: the standard rule configuration, in the format described in [Rules engine](../docs/technical/rules-engine.md).
+
+## Destination dataset
 
 `universities.csv` holds the 100 partner destinations: 100 real universities in 44 countries on all six inhabited continents (Africa 3, Asia 31, Europe 38, North America 19, Oceania 3, South America 6). The universities are real; the partnerships, places, thresholds, periods and fees are fictional.
 
 Encoding is UTF-8, comma-separated, with one header row. Lists inside a cell are separated by a semicolon followed by a space, and multiple source URLs by a space.
 
-## Columns
+### Columns
 
 | Column | Nature | Content and source |
 |---|---|---|
@@ -25,7 +30,7 @@ Encoding is UTF-8, comma-separated, with one header row. Lists inside a cell are
 | `selectivity_tier` | Fictional | 1 (open) to 5 (highly selective); drives the other fictional fields |
 | `content_reviewed` | Workflow | `no` until a team member has checked the row against its sources |
 
-## Fictional attributes
+### Fictional attributes
 
 Each university gets a selectivity tier based on its international reputation. The other fictional fields come from that tier with a fixed random seed per university (`pmi-destinations-v1-<wikidata_id>`), so the dataset is reproducible and stays consistent: selective universities have fewer places and higher thresholds.
 
@@ -39,7 +44,7 @@ Each university gets a selectivity tier based on its international reputation. T
 
 If courses are not mainly taught in English, the IELTS threshold is 0.5 lower and a local-language level is required instead. There are 1,107 seats in total for 1,000 students, so the most popular destinations stay oversubscribed.
 
-## Cost of living method
+### Cost of living method
 
 Automated collection from Numbeo is forbidden by its terms of use, so the estimate combines two open sources:
 
@@ -48,11 +53,11 @@ Automated collection from Numbeo is forbidden by its terms of use, so the estima
 
 Known limits: the adjustment is national, not per city, and the indices date from 2021. Housing in very expensive cities (San Francisco, Los Angeles, Dublin) is therefore underestimated. The figures are indicative and labelled as estimates in the interface.
 
-## Photos
+### Photos
 
 All photos come from Wikimedia Commons under a free licence (CC BY, CC BY-SA, CC0 or public domain). Every row credits the author and the licence, and links to the file page. No photo was taken from a search engine or a university website, and no logo is used. Show the author and the licence next to each photo, as the licences require.
 
-## Before release
+### Before release
 
 - Every row has `content_reviewed = no`. Each text and teaching language must be checked against its source by a team member, as required by the AI rules of the project subject.
 - A few photos are weak and could be replaced: the Laurea and Manipal city photos, and the Chinese University of Hong Kong, Shenzhen campus photo (a gate sign).

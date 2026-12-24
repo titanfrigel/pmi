@@ -19,3 +19,4 @@
 | 0013 | [Documentation site](0013-documentation-site.md) | accepted | 2026-12-07 |
 | 0014 | [Architecture style](0014-architecture-style.md) | accepted | 2026-12-07 |
 | 0015 | [Repository tooling](0015-repository-tooling.md) | accepted | 2026-12-08 |
+| 0017 | [Destination-dependent ranking and run snapshots](0017-destination-dependent-ranking-and-run-snapshots.md) | accepted | 2026-12-23 |
