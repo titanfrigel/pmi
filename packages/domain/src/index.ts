@@ -1,3 +1,4 @@
+export type { Algorithm } from "./assignment/market.ts";
 export { type ConfigurationIssue, DomainError, InvalidRuleConfigurationError } from "./errors.ts";
 export { type Cohort, checkInput, type Destination, type Student } from "./input.ts";
 export {
