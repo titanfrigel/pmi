@@ -8,7 +8,7 @@ The [architecture overview](../architecture/overview.md) and the [decision recor
 
 ## Data model and field dictionary
 
-Tables, fields and their meaning; added with the first persisted feature.
+[Data model](data-model.md): the tables, their fields and their meaning.
 
 ## Rules engine
 
