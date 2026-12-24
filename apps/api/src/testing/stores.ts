@@ -5,7 +5,7 @@ import type {
   RuleConfigurationVersion,
 } from "../application/ports/rule-configurations.ts";
 
-/** In-memory stores that keep what they receive as JSON, as the database does. */
+/** In-memory stores. They copy what they receive, so later changes to it do not reach them. */
 export function createMemoryStores() {
   const versions = new Map<string, RuleConfigurationVersion>();
   const runs = new Map<string, AssignmentRun>();
