@@ -34,6 +34,7 @@ export default defineConfig({
         text: "Technical documentation",
         items: [
           { text: "Overview", link: "/technical/" },
+          { text: "Rules engine", link: "/technical/rules-engine" },
           { text: "External services", link: "/technical/external-services" },
         ],
       },

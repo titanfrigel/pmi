@@ -9,3 +9,10 @@ export {
   type RuleConfiguration,
 } from "./rules/configuration.ts";
 export { type Evaluation, evaluateStudent, type FailedThreshold } from "./rules/evaluate.ts";
+export {
+  type Applicant,
+  compareApplicants,
+  type DecidedBy,
+  rankApplicants,
+  toApplicant,
+} from "./rules/rank.ts";
