@@ -1,1 +1,10 @@
-export { DomainError } from "./errors.ts";
+export { type ConfigurationIssue, DomainError, InvalidRuleConfigurationError } from "./errors.ts";
+export { type Cohort, checkInput, type Destination, type Student } from "./input.ts";
+export {
+  type Bonus,
+  type BonusCondition,
+  type Criterion,
+  checkRequirements,
+  checkRuleConfiguration,
+  type RuleConfiguration,
+} from "./rules/configuration.ts";
