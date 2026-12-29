@@ -2,6 +2,8 @@
 
 The colours and fonts of Gale Institute, for the web app, the Android app and the documentation ([FR-1](../product/requirements.md), [NFR-7](../product/requirements.md)). The name, tone of voice and logo are on the [school identity](./index.md) page.
 
+In the code, these values live in `packages/design-tokens/src/tokens.ts` ([ADR 0016](../adr/0016-design-tokens-and-styling.md)), which also holds the spacing unit (4 px) and the corner radii (8 px for buttons and inputs, 12 px for rows and tiles, 16 px for web cards). `pnpm tokens` regenerates the Tailwind theme both apps read. A test compares the palette and contrast tables below with the code and recomputes every ratio.
+
 ## Palette
 
 ![Gale Institute colour palette: brand, neutral, tint and state colours with their names and hex values](./palette.svg)

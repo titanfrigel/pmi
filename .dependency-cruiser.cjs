@@ -59,6 +59,14 @@ module.exports = {
       to: { path: ["^apps/", "^packages/domain/"] },
     },
     {
+      name: "design-tokens-is-self-contained",
+      comment:
+        "The design tokens import nothing outside their package except the standard library.",
+      severity: "error",
+      from: { path: "^packages/design-tokens/(src|scripts)/", pathNot: "\\.test\\.tsx?$" },
+      to: { pathNot: ["^packages/design-tokens/"], dependencyTypesNot: ["core"] },
+    },
+    {
       name: "no-circular",
       comment: "Circular imports make layers impossible to reason about.",
       severity: "error",
