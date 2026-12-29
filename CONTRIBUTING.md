@@ -37,7 +37,11 @@ Run the `check` entry point before pushing; CI runs the same command:
 pnpm check
 ```
 
-It runs Biome, markdownlint, the type check, Knip, dependency-cruiser, the OpenAPI drift check and every workspace's tests. Integration tests against PostgreSQL run when `DATABASE_URL` is set, as in CI.
+It runs Biome, markdownlint, the type check, Knip, dependency-cruiser, the OpenAPI and design token drift checks and every workspace's tests. Integration tests against PostgreSQL run when `DATABASE_URL` is set, as in CI.
+
+## Design tokens
+
+Colours, fonts, type scale, spacing and radii live in `packages/design-tokens/src/tokens.ts`. After changing it, run `pnpm tokens` and commit the regenerated `theme.css`. A colour change also updates the palette and contrast tables in `docs/identity/colour-and-type.md`: a test compares them with the tokens.
 
 ## Tests
 

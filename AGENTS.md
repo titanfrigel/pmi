@@ -29,10 +29,11 @@ Web platform and native Android app for a fictional engineering school that assi
 
 ## Commands
 
-- `pnpm check`: Biome, markdownlint, type check, Knip, layer rules (dependency-cruiser), OpenAPI drift and all tests; CI runs the same.
+- `pnpm check`: Biome, markdownlint, type check, Knip, layer rules (dependency-cruiser), OpenAPI and design token drift, and all tests; CI runs the same.
 - `pnpm dev`: PostgreSQL in Docker Compose, the API and the web app in watch mode.
 - `pnpm test`: all tests; set `DATABASE_URL` to include the PostgreSQL integration tests.
 - `pnpm openapi`: regenerate `apps/api/openapi.json` and the client after changing an API route.
+- `pnpm tokens`: regenerate `packages/design-tokens/theme.css` after changing `src/tokens.ts`.
 - `pnpm --filter @pmi/mobile android`: build and run the Android development build.
 - Mobile packages: install with `pnpm exec expo install <package>` in `apps/mobile` so versions match the Expo SDK.
 
@@ -45,6 +46,7 @@ See the architecture overview for the layers:
 - `apps/mobile`: Expo Android app, feature folders.
 - `packages/domain`: pure domain (rules engine, algorithms, stability checker, generator); no I/O dependencies.
 - `packages/api-client`: typed client; `src/schema.d.ts` is generated from `apps/api/openapi.json`, do not edit it.
+- `packages/design-tokens`: colours, type scale, spacing and radii in `src/tokens.ts`; `theme.css` is generated from it, do not edit it.
 - `data/`: curated university records with sources and photo licences.
 - `docs/`: requirements, architecture, ADRs, user and technical docs (VitePress).
 - `docs/subject/`: the project subject, ignored by git; do not commit.
