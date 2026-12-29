@@ -50,7 +50,7 @@ The platform is an educational project: partnerships are fictional, all student 
 
 ### Student generator
 
-- FR-7. A generator produces 1,000 fictional students with realistic distributions of GPA, English score (TOEIC or IELTS), extracurricular score and five ordered wishes (G1).
+- FR-7. A generator produces 1,000 fictional students with realistic distributions of GPA, English score (TOEIC or IELTS), extracurricular score, level in each local language required by a destination, and five ordered wishes (G1).
 - FR-8. Generation is reproducible: the same seed and parameters produce the same cohort (G1).
 - FR-9. The generator supports stress scenarios, at least: oversubscribed destinations and a cohort weak in English (G1).
 
@@ -72,7 +72,7 @@ The platform is an educational project: partnerships are fictional, all student 
 - FR-17. Map and list are filterable by continent, country, teaching language, required English level and cost of living (G2).
 - FR-18. An equivalent list view offers the same information and filters as the map (G2, G5).
 - FR-19. Students submit, reorder and edit five ordered wishes while the campaign is in the wishes-open phase (G2).
-- FR-20. Students see their published result with, for each higher-ranked wish, the reason it was not obtained: the elimination threshold not met, or their score compared with the last admitted student's score (G2).
+- FR-20. Students see their published result with, for each higher-ranked wish, the reason it was not obtained: the elimination threshold not met, their score compared with the last admitted student's score, the seats filled in an earlier round, or no seats offered (G2).
 - FR-21. Wishes stay in sync between web and mobile through the same API (G2).
 
 ### Administration area (web only)

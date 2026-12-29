@@ -12,7 +12,7 @@ Tables, fields and their meaning; added with the first persisted feature.
 
 ## Rules engine
 
-The configuration format with a commented example and the procedure to add a criterion; added with the rules engine.
+[Rules engine](rules-engine.md): the configuration format with a commented example, how scores and rankings are computed, and the procedure to add a criterion.
 
 ## Assignment algorithms
 

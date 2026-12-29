@@ -1,10 +1,15 @@
-# Destination dataset
+# Data
+
+- `destinations.json`: the destination dataset, described below.
+- `rule-configurations/standard.json`: the standard rule configuration, in the format described in [Rules engine](../docs/technical/rules-engine.md).
+
+## Destination dataset
 
 `destinations.json` holds the 100 partner destinations: 100 real universities in 44 countries on all six inhabited continents (Africa 3, Asia 31, Europe 38, North America 19, Oceania 3, South America 6). The universities are real; the partnerships, places, thresholds, periods and fees are fictional.
 
 The file is a JSON array with one object per destination, sorted by `id`. The Zod schema in [`apps/api/src/contracts/destination.ts`](../apps/api/src/contracts/destination.ts) defines the format, and a test next to it checks the whole file, including the rules below. Every field is always present; `null` marks a value that does not apply.
 
-## Fields
+### Fields
 
 Everything inside `fictional` is invented for the project. Everything else is real and sourced, except the technical and workflow fields.
 
@@ -28,7 +33,7 @@ Everything inside `fictional` is invented for the project. Everything else is re
 | `fictional.extraFeesEurPerYear` | Fictional | Fee charged by the host on top of the home tuition; 0 for most exchange agreements |
 | `contentReviewed` | Workflow | `false` until a team member has checked the record against its sources |
 
-## Fictional attributes
+### Fictional attributes
 
 Each university gets a selectivity tier based on its international reputation. The other fictional fields come from that tier with a fixed random seed per university (`pmi-destinations-v1-<wikidata_id>`), so the dataset is reproducible and stays consistent: selective universities have fewer places and higher thresholds.
 
@@ -42,7 +47,7 @@ Each university gets a selectivity tier based on its international reputation. T
 
 18 destinations that teach mainly in Spanish, French, Portuguese or Catalan also require a level in that language. When English is not a teaching language at all, the IELTS threshold is 0.5 lower, with a minimum of 5.0. There are 1,107 seats in total for 1,000 students, so the most popular destinations stay oversubscribed.
 
-## Cost of living method
+### Cost of living method
 
 Automated collection from Numbeo is forbidden by its terms of use, so the estimate combines two open sources:
 
@@ -51,11 +56,11 @@ Automated collection from Numbeo is forbidden by its terms of use, so the estima
 
 Known limits: the adjustment is national, not per city, and the indices date from 2021. Housing in very expensive cities (San Francisco, Los Angeles, Dublin) is therefore underestimated. The figures are indicative and labelled as estimates in the interface.
 
-## Photos
+### Photos
 
 All photos come from Wikimedia Commons under a free licence: CC BY, CC BY-SA, CC0, public domain, Free Art License (FAL), KOGL Type 1, or the Commons "Attribution" and "Copyrighted free use" terms. Every record credits the author and the licence, and links to the file page. No photo was taken from a search engine or a university website, and no logo is used. Show the author and the licence next to each photo, as the licences require.
 
-## Before release
+### Before release
 
 - Every record has `contentReviewed` set to `false`. Each text and teaching language must be checked against its source by a team member, as required by the AI rules of the project subject.
 - A few photos are weak and could be replaced: the Laurea and Manipal city photos, and the Chinese University of Hong Kong, Shenzhen campus photo (a gate sign).
