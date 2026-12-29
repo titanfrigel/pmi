@@ -4,6 +4,9 @@ packages:
 
 # Supply-chain settings (ADR 0015).
 minimumReleaseAge: 4320
+minimumReleaseAgeExclude:
+  # Fixes GHSA-9qhm-wq3j-j774 and GHSA-q5xr-2c22-5qfr; remove from 2026-12-31, once it is 3 days old.
+  - node-forge@1.5.0
 trustPolicy: no-downgrade
 strictDepBuilds: true
 blockExoticSubdeps: true
