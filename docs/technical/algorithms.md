@@ -78,7 +78,7 @@ With five wishes and at most 20 seats, *w*, *q* and *c* are small constants, so 
 - **Balanced:** wishes are spread evenly over all destinations.
 - **Oversubscribed:** 70% of the wishes go to 10 popular destinations, spread from the most selective to the least.
 - Seed 1, and the example configuration of the tests.
-- The time covers input checks, scoring, ranking, assignment, reasons and metrics, on the GitHub Actions runner that checks every pull request (`ubuntu-latest`). NFR-1 allows 5 seconds.
+- The time covers input checks, scoring, ranking, assignment, reasons and metrics, on the GitHub Actions runner that checks every pull request (`ubuntu-latest`). NFR-1 allows 5 seconds. Times come from one run on 2026-12-29, while other tests were running, so they show the order of magnitude and do not rank the algorithms.
 
 These cohorts are synthetic. The comparison will be measured again on the generated cohort once it exists (M2).
 
@@ -88,10 +88,10 @@ To run it: `pnpm --filter @pmi/domain test`. The figures are printed in the log.
 
 | Scenario | Algorithm | First wish | Unassigned | Mean rank obtained | Blocking pairs | Time |
 |---|---|---|---|---|---|---|
-| Balanced | Gale-Shapley | 40.5% | 23.3% | 1.90 | 0 | not measured yet |
-| Balanced | Boston | 45.9% | 24.0% | 1.68 | 134 | not measured yet |
-| Oversubscribed | Gale-Shapley | 17.7% | 48.4% | 2.62 | 0 | not measured yet |
-| Oversubscribed | Boston | 20.8% | 48.4% | 2.53 | 81 | not measured yet |
+| Balanced | Gale-Shapley | 40.5% | 23.3% | 1.90 | 0 | 167 ms |
+| Balanced | Boston | 45.9% | 24.0% | 1.68 | 134 | 152 ms |
+| Oversubscribed | Gale-Shapley | 17.7% | 48.4% | 2.62 | 0 | 64 ms |
+| Oversubscribed | Boston | 20.8% | 48.4% | 2.53 | 81 | 114 ms |
 
 - Boston gives more students their first wish, by 3 to 5 points, and a better mean rank.
 - Its price is 81 to 134 cases where a student was passed over for a lower-ranked one. Each of them could rightly contest the result.
