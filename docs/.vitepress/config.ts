@@ -24,6 +24,7 @@ export default defineConfig({
         items: [
           { text: "School identity", link: "/identity/" },
           { text: "Colour and typography", link: "/identity/colour-and-type" },
+          { text: "Style guide", link: "/identity/style-guide" },
         ],
       },
       {

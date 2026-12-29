@@ -67,10 +67,11 @@ C4Container
 | Container | Responsibility | Technology | ADR |
 |---|---|---|---|
 | `apps/api` | Use cases, HTTP adapters, persistence, auth, push, seed and import, OpenAPI; serves the built web app | Fastify, Zod, Drizzle, Better Auth | 0002, 0004, 0005, 0007, 0009 |
-| `apps/web` | Student area (catalogue, map, list, wishes, result) and admin area (rules, simulations, comparison, statistics, publication) | Vite, React, React Router, TanStack Query, MapLibre | 0002, 0008, 0010 |
-| `apps/mobile` | Student area on Android, offline catalogue, push registration | Expo, React Native, TanStack Query, expo-sqlite, MapLibre RN | 0002, 0008, 0009, 0010 |
+| `apps/web` | Student area (catalogue, map, list, wishes, result) and admin area (rules, simulations, comparison, statistics, publication) | Vite, React, React Router, TanStack Query, MapLibre, Tailwind CSS, shadcn/ui | 0002, 0008, 0010, 0016 |
+| `apps/mobile` | Student area on Android, offline catalogue, push registration | Expo, React Native, TanStack Query, expo-sqlite, MapLibre RN, Uniwind, React Native Reusables | 0002, 0008, 0009, 0010, 0016 |
 | `packages/domain` | Entities, rules-engine evaluator with trace, Gale-Shapley and Boston, stability checker, seeded generator, metrics | TypeScript, no runtime dependencies | 0011, 0012, 0014 |
 | `packages/api-client` | Types generated from the OpenAPI document and the typed client | openapi-typescript, openapi-fetch | 0007 |
+| `packages/design-tokens` | Colours, type scale, spacing and radii as typed constants and a generated Tailwind theme, read by the web and Android apps | TypeScript, Tailwind CSS 4 theme, no runtime dependencies | 0016 |
 | `data/` | Curated university records with sources and photo licences, imported by the seed | JSON | 0004 |
 | `docs/` | User and technical documentation, ADRs | VitePress | 0013 |
 | Database | Persistent state, Better Auth tables, immutable configuration versions and runs | PostgreSQL (Neon in production, Docker Compose locally) | 0004, 0006 |
@@ -242,8 +243,9 @@ Decisions are recorded as ADRs; see the [decision index](../adr/README.md).
 | `packages/domain` | Nothing outside itself (standard library only) | `apps/*`, `packages/api-client`, any framework or I/O package |
 | `apps/api` application layer | `packages/domain` | API adapters, Fastify, Drizzle, Better Auth, Expo |
 | `apps/api` adapters | Application layer, `packages/domain`, infrastructure packages | Other adapters' internals |
-| `apps/web`, `apps/mobile` | `packages/api-client`, `packages/domain` types only | `apps/api`, each other |
+| `apps/web`, `apps/mobile` | `packages/api-client`, `packages/design-tokens`, `packages/domain` types only | `apps/api`, each other |
 | `packages/api-client` | Generated types, `openapi-fetch` | `apps/*`, `packages/domain` |
+| `packages/design-tokens` | Nothing outside itself | `apps/*`, any other package |
 
 Enforcement: dependency-cruiser ([ADR 0015](../adr/0015-repository-tooling.md)) checks every row from `.dependency-cruiser.cjs` in `pnpm layers`, part of `pnpm check` locally and in CI; a violation fails the build. "Types only" allows `import type` and nothing else. Test files are exempt from the purity and adapter rules.
 
