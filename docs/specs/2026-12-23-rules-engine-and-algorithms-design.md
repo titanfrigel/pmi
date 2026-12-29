@@ -88,11 +88,29 @@ A configuration is one JSON document. This example is complete and valid.
   "bonuses": [
     {
       "key": "speaks-spanish",
-      "label": "Speaks Spanish where courses are taught in Spanish",
+      "label": "C1 Spanish where courses are taught in Spanish",
       "points": 5,
       "when": [
-        { "type": "student", "criterion": "language.spanish", "atLeast": 3 },
+        { "type": "student", "criterion": "language.spanish", "atLeast": 5 },
         { "type": "destination", "tag": "teachingLanguage", "includes": "Spanish" }
+      ]
+    },
+    {
+      "key": "speaks-french",
+      "label": "C1 French where courses are taught in French",
+      "points": 5,
+      "when": [
+        { "type": "student", "criterion": "language.french", "atLeast": 5 },
+        { "type": "destination", "tag": "teachingLanguage", "includes": "French" }
+      ]
+    },
+    {
+      "key": "speaks-portuguese",
+      "label": "C1 Portuguese where courses are taught in Portuguese",
+      "points": 5,
+      "when": [
+        { "type": "student", "criterion": "language.portuguese", "atLeast": 5 },
+        { "type": "destination", "tag": "teachingLanguage", "includes": "Portuguese" }
       ]
     }
   ],

@@ -94,7 +94,7 @@ describe("rankApplicants", () => {
   it("can rank the same two students differently at two destinations", () => {
     const rankAt = (teachingLanguage: string) => {
       const destination = { ...plain, tags: { teachingLanguage: [teachingLanguage] } };
-      const speaker = applicant("speaker", { gpa: 3, "language.spanish": 4 }, { destination });
+      const speaker = applicant("speaker", { gpa: 3, "language.spanish": 5 }, { destination });
       const other = applicant("other", { gpa: 3.2 }, { destination });
       return ids(rankApplicants([speaker, other], tieBreaks));
     };

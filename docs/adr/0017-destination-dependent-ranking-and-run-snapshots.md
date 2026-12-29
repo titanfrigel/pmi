@@ -13,7 +13,7 @@ packages: []
 ## Decision drivers
 
 - The comparison of the two algorithms must say something (FR-13, FR-14).
-- The administration must be able to maintain and explain the rules (FR-10, FR-15).
+- The administration must be able to maintain and explain the rules (FR-10, FR-20).
 - The minimum levels in the destination dataset must be used, including local languages.
 - An old run must replay exactly (NFR-6).
 - The database is on a free plan with limited storage.

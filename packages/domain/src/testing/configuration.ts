@@ -45,10 +45,10 @@ export const exampleConfiguration: RuleConfiguration = {
   bonuses: [
     {
       key: "speaks-spanish",
-      label: "Speaks Spanish where courses are taught in Spanish",
+      label: "C1 Spanish where courses are taught in Spanish",
       points: 5,
       when: [
-        { type: "student", criterion: "language.spanish", atLeast: 3 },
+        { type: "student", criterion: "language.spanish", atLeast: 5 },
         { type: "destination", tag: "teachingLanguage", includes: "Spanish" },
       ],
     },

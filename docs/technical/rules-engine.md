@@ -53,10 +53,10 @@ A configuration is one JSON document. The complete standard one is `data/rule-co
   "bonuses": [
     {
       "key": "speaks-spanish",
-      "label": "Speaks Spanish where courses are taught in Spanish",
+      "label": "C1 Spanish where courses are taught in Spanish",
       "points": 5,                               // added when every condition holds
       "when": [
-        { "type": "student", "criterion": "language.spanish", "atLeast": 3 },
+        { "type": "student", "criterion": "language.spanish", "atLeast": 5 },
         { "type": "destination", "tag": "teachingLanguage", "includes": "Spanish" }
       ]
     }
@@ -78,6 +78,11 @@ A configuration is one JSON document. The complete standard one is `data/rule-co
 
 When a configuration breaks several of these rules, the error lists every problem with its path, for example `criteria.1.key`.
 
+### Choose a bonus level
+
+- **Ask for more than the destination requires.** Every eligible applicant already meets the destination's requirement, so a bonus at that level or below gives them all the same points and changes no ranking. Destinations taught in Spanish, French or Portuguese usually require B2, so the standard bonuses start at C1.
+- **A bonus only rewards high values.** A `student` condition has a minimum (`atLeast`) and no maximum. On a criterion where fewer is better, such as absences, a bonus would reward the wrong students. Give the criterion a weight instead.
+
 ## From results to a score
 
 1. **Normalise.** Each raw value is placed on its scale in a straight line, from 0 to 100, and cut at both ends.
@@ -93,7 +98,7 @@ With the standard configuration, for a student with a GPA of 3, an IELTS band of
 | Extracurricular | 60 | 0 to 100 | 60 | 20 | 12 |
 | **Score** | | | | | **64.5** |
 
-If the student also has a B1 level in Spanish, they score 69.5 at a destination that teaches in Spanish, and still 64.5 elsewhere.
+If the student also has a C1 level in Spanish, they score 69.5 at a destination that teaches in Spanish, and still 64.5 elsewhere.
 
 Normalised values and scores are stored as whole thousandths of a point (64.5 is `64500`), so comparisons are exact.
 

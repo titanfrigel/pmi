@@ -49,7 +49,7 @@ describe("evaluateStudent", () => {
   });
 
   it("grants the Spanish bonus only where courses are taught in Spanish", () => {
-    const attributes = { ...good, "language.spanish": 3 };
+    const attributes = { ...good, "language.spanish": 5 };
     const spanish = evaluate(attributes, { tags: { teachingLanguage: ["Spanish"] } });
     const english = evaluate(attributes, { tags: { teachingLanguage: ["English"] } });
     expect(spanish.score).toBe(69_500);
@@ -59,7 +59,7 @@ describe("evaluateStudent", () => {
   });
 
   it("withholds the bonus from a student below the required level", () => {
-    const attributes = { ...good, "language.spanish": 2 };
+    const attributes = { ...good, "language.spanish": 4 };
     expect(evaluate(attributes, { tags: { teachingLanguage: ["Spanish"] } }).score).toBe(64_500);
   });
 
