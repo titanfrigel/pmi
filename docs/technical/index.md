@@ -16,7 +16,7 @@ Tables, fields and their meaning; added with the first persisted feature.
 
 ## Assignment algorithms
 
-Gale-Shapley and Boston, their complexity and benchmark results; added with the algorithms.
+[Assignment algorithms](algorithms.md): Gale-Shapley and Boston, a worked example, the stability check, their complexity and measured results.
 
 ## API reference
 
