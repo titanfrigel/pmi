@@ -1,34 +1,37 @@
 # Data
 
-- `universities.csv`: the destination dataset, described below.
+- `destinations.json`: the destination dataset, described below.
 - `rule-configurations/standard.json`: the standard rule configuration, in the format described in [Rules engine](../docs/technical/rules-engine.md).
 
 ## Destination dataset
 
-`universities.csv` holds the 100 partner destinations: 100 real universities in 44 countries on all six inhabited continents (Africa 3, Asia 31, Europe 38, North America 19, Oceania 3, South America 6). The universities are real; the partnerships, places, thresholds, periods and fees are fictional.
+`destinations.json` holds the 100 partner destinations: 100 real universities in 44 countries on all six inhabited continents (Africa 3, Asia 31, Europe 38, North America 19, Oceania 3, South America 6). The universities are real; the partnerships, places, thresholds, periods and fees are fictional.
 
-Encoding is UTF-8, comma-separated, with one header row. Lists inside a cell are separated by a semicolon followed by a space, and multiple source URLs by a space.
+The file is a JSON array with one object per destination, sorted by `id`. The Zod schema in [`apps/api/src/contracts/destination.ts`](../apps/api/src/contracts/destination.ts) defines the format, and a test next to it checks the whole file, including the rules below. Every field is always present; `null` marks a value that does not apply.
 
-### Columns
+### Fields
 
-| Column | Nature | Content and source |
+Everything inside `fictional` is invented for the project. Everything else is real and sourced, except the technical and workflow fields.
+
+| Field | Nature | Content and source |
 |---|---|---|
-| `id`, `slug` | Technical | Stable row number (sorted by continent, country, name) and URL slug |
-| `name`, `city`, `country`, `country_code`, `continent` | Real | English name and location; `country_code` is ISO 3166-1 alpha-3. Source: `identity_source` (Wikidata) |
-| `latitude`, `longitude` | Real | WGS 84. Source: `coordinates_source` (Wikidata P625, or OpenStreetMap when Wikidata has none) |
-| `website`, `wikidata_id`, `identity_source` | Real | Official website (Wikidata P856) and the Wikidata item |
-| `description`, `fields_taught`, `teaching_languages`, `local_life` | Real, written by the team | Short original text based on `description_sources` (English Wikipedia article and official website) |
-| `cost_housing_eur`, `cost_food_eur`, `cost_transport_eur`, `cost_monthly_total_eur` | Real, sourced estimate | Monthly student budget in euros, see [Cost of living method](#cost-of-living-method). Sources: `cost_sources` |
-| `cost_city_band` | Real | `large` (city population of 1 million or more, Wikidata P1082) or `regional` |
-| `campus_photo_*`, `city_photo_*` | Real | Wikimedia Commons file: `url` (1600 px rendition), `page` (file page with full credits), `author`, `license`, `license_url` (empty for public domain), `alt` (alternative text) |
-| `seats` | Fictional | Places offered to the school's students |
-| `min_gpa` | Fictional | Minimum GPA on a 4.0 scale |
-| `min_english_ielts`, `min_english_toeic` | Fictional | Minimum English level, IELTS band and its TOEIC equivalent (5.0 = 550, 5.5 = 650, 6.0 = 750, 6.5 = 820, 7.0 = 880) |
-| `min_local_language_level` | Fictional | CEFR level required when courses are not taught in English (Spanish, Portuguese, French: B2; Catalan: B1) |
-| `stay_duration`, `stay_period` | Fictional | One semester, full academic year, or either; southern-hemisphere destinations follow a February start |
-| `extra_fees_eur_per_year` | Fictional | Fee charged by the host on top of the home tuition; 0 for most exchange agreements |
-| `selectivity_tier` | Fictional | 1 (open) to 5 (highly selective); drives the other fictional fields |
-| `content_reviewed` | Workflow | `no` until a team member has checked the row against its sources |
+| `id`, `slug` | Technical | Stable number (sorted by continent, country, name) and URL slug |
+| `name`, `wikidataId`, `website` | Real | English name, Wikidata item and official website (Wikidata P856). Source: `sources.identity` (Wikidata) |
+| `location.city`, `.country`, `.countryCode`, `.continent` | Real | `countryCode` is ISO 3166-1 alpha-3. Source: `sources.identity` |
+| `location.latitude`, `.longitude` | Real | WGS 84. Source: `sources.coordinates` (Wikidata P625, or OpenStreetMap or English Wikipedia when Wikidata has none) |
+| `description`, `fieldsTaught`, `teachingLanguages`, `localLife` | Real, written by the team | Short original text and lists based on `sources.description` (English Wikipedia article and official website) |
+| `costOfLiving.housingEur`, `.foodEur`, `.transportEur`, `.monthlyTotalEur` | Real, sourced estimate | Monthly student budget in euros, see [Cost of living method](#cost-of-living-method). Sources: `sources.costOfLiving` |
+| `costOfLiving.cityBand` | Real | `large` (city population of 1 million or more, Wikidata P1082) or `regional` |
+| `photos.campus`, `photos.city` | Real | Wikimedia Commons file: `url` (image), `page` (file page with full credits), `author`, `license`, `licenseUrl` (`null` when the licence has no reference text), `alt` (alternative text) |
+| `sources` | Real | Source URLs: `identity`, `coordinates`, `description` (list), `costOfLiving` (list) |
+| `fictional.selectivityTier` | Fictional | 1 (open) to 5 (highly selective); drives the other fictional fields |
+| `fictional.seats` | Fictional | Places offered to the school's students |
+| `fictional.requirements.gpa` | Fictional | Minimum GPA on a 4.0 scale |
+| `fictional.requirements.english` | Fictional | Minimum English level: `ielts` band and its `toeic` equivalent (5.0 = 550, 5.5 = 650, 6.0 = 750, 6.5 = 820, 7.0 = 880) |
+| `fictional.requirements.localLanguage` | Fictional | `language` and minimum CEFR `level`, or `null` when none is required (Spanish, Portuguese, French: B2; Catalan: B1) |
+| `fictional.stay` | Fictional | `duration` (one semester, full academic year, or either) and `period`; southern-hemisphere destinations follow a February start |
+| `fictional.extraFeesEurPerYear` | Fictional | Fee charged by the host on top of the home tuition; 0 for most exchange agreements |
+| `contentReviewed` | Workflow | `false` until a team member has checked the record against its sources |
 
 ### Fictional attributes
 
@@ -42,7 +45,7 @@ Each university gets a selectivity tier based on its international reputation. T
 | 2 | 10–16 | 2.4–2.6 | 5.5 |
 | 1 | 13–22 | 2.0–2.3 | 5.0 |
 
-If courses are not mainly taught in English, the IELTS threshold is 0.5 lower and a local-language level is required instead. There are 1,107 seats in total for 1,000 students, so the most popular destinations stay oversubscribed.
+18 destinations that teach mainly in Spanish, French, Portuguese or Catalan also require a level in that language. When English is not a teaching language at all, the IELTS threshold is 0.5 lower, with a minimum of 5.0. There are 1,107 seats in total for 1,000 students, so the most popular destinations stay oversubscribed.
 
 ### Cost of living method
 
@@ -55,9 +58,9 @@ Known limits: the adjustment is national, not per city, and the indices date fro
 
 ### Photos
 
-All photos come from Wikimedia Commons under a free licence (CC BY, CC BY-SA, CC0 or public domain). Every row credits the author and the licence, and links to the file page. No photo was taken from a search engine or a university website, and no logo is used. Show the author and the licence next to each photo, as the licences require.
+All photos come from Wikimedia Commons under a free licence: CC BY, CC BY-SA, CC0, public domain, Free Art License (FAL), KOGL Type 1, or the Commons "Attribution" and "Copyrighted free use" terms. Every record credits the author and the licence, and links to the file page. No photo was taken from a search engine or a university website, and no logo is used. Show the author and the licence next to each photo, as the licences require.
 
 ### Before release
 
-- Every row has `content_reviewed = no`. Each text and teaching language must be checked against its source by a team member, as required by the AI rules of the project subject.
+- Every record has `contentReviewed` set to `false`. Each text and teaching language must be checked against its source by a team member, as required by the AI rules of the project subject.
 - A few photos are weak and could be replaced: the Laurea and Manipal city photos, and the Chinese University of Hong Kong, Shenzhen campus photo (a gate sign).
