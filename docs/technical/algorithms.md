@@ -88,11 +88,11 @@ To run it: `pnpm --filter @pmi/domain test`. The figures are printed in the log.
 
 | Scenario | Algorithm | First wish | Unassigned | Mean rank obtained | Blocking pairs | Time |
 |---|---|---|---|---|---|---|
-| Balanced | Gale-Shapley | 40.7% | 23.1% | 1.90 | 0 | not measured yet |
-| Balanced | Boston | 46.0% | 23.8% | 1.68 | 132 | not measured yet |
-| Oversubscribed | Gale-Shapley | 17.8% | 48.2% | 2.62 | 0 | not measured yet |
-| Oversubscribed | Boston | 20.9% | 48.1% | 2.54 | 81 | not measured yet |
+| Balanced | Gale-Shapley | 40.5% | 23.3% | 1.90 | 0 | not measured yet |
+| Balanced | Boston | 45.9% | 24.0% | 1.68 | 134 | not measured yet |
+| Oversubscribed | Gale-Shapley | 17.7% | 48.4% | 2.62 | 0 | not measured yet |
+| Oversubscribed | Boston | 20.8% | 48.4% | 2.53 | 81 | not measured yet |
 
 - Boston gives more students their first wish, by 3 to 5 points, and a better mean rank.
-- Its price is 81 to 132 cases where a student was passed over for a lower-ranked one. Each of them could rightly contest the result.
+- Its price is 81 to 134 cases where a student was passed over for a lower-ranked one. Each of them could rightly contest the result.
 - The share of unassigned students is almost the same. About 150 students miss the thresholds of all five destinations they wished, so no algorithm can place them.

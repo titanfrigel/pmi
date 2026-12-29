@@ -40,7 +40,7 @@ function buildDestinations(options: CohortOptions, random: () => number): Destin
       gpa: round(2 + 1.5 * selectivity, 1),
       english: Math.round((5 + 2 * selectivity) * 2) / 2,
     };
-    if (isSpanish) requirements["language.spanish"] = 3;
+    if (isSpanish) requirements["language.spanish"] = 4;
     return {
       id: `d${index}`,
       seats,
