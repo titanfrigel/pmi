@@ -11,6 +11,8 @@ export type StartupDependencies = {
   log: { error(message: string, error?: unknown): void; warn(message: string): void };
 };
 
+const databaseHint = "Is the database running? `pnpm dev` starts it in Docker.";
+
 /** Host, port and database name of a PostgreSQL URL, without its credentials. */
 export function describeDatabase(url: string): string {
   const parsed = new URL(url);
@@ -36,7 +38,7 @@ export async function start(deps: StartupDependencies): Promise<FastifyInstance>
     await deps.runMigrations(config.databaseUrl, poolOptions);
   } catch (error) {
     log.error(
-      `Startup failed while applying database migrations to PostgreSQL at ${target}:`,
+      `Startup failed while applying database migrations to PostgreSQL at ${target} (${messageOf(error)}). ${databaseHint}`,
       error,
     );
     return deps.exit(1);
@@ -50,7 +52,7 @@ export async function start(deps: StartupDependencies): Promise<FastifyInstance>
     await database.readiness.check();
   } catch (error) {
     log.warn(
-      `PostgreSQL at ${target} is unreachable (${messageOf(error)}); /api/health/ready answers 503 until it is. Is the database running? \`pnpm dev\` starts it in Docker.`,
+      `PostgreSQL at ${target} is unreachable (${messageOf(error)}); /api/health/ready answers 503 until it is. ${databaseHint}`,
     );
   }
 

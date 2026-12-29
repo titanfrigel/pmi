@@ -35,7 +35,7 @@ C4Context
 - **One TypeScript monorepo** with pnpm workspaces (ADR 0002, ADR 0003): a Fastify API, a Vite + React SPA, an Expo Android app and shared packages.
 - **Contract first**: Zod route schemas generate the OpenAPI document; web and mobile use a typed client generated from it (ADR 0007).
 - **Data as configuration**: rule configurations are versioned, immutable JSON documents; criteria are data, so adding one needs no code (ADR 0011).
-- **Determinism**: every assignment run stores its configuration version, cohort seed and algorithm, so it can be replayed exactly (NFR-6).
+- **Determinism**: every assignment run stores its configuration version, a snapshot of its input (with the cohort seed), its algorithm and the hash of its result, so it can be replayed exactly (NFR-6, [ADR 0017](../adr/0017-destination-dependent-ranking-and-run-snapshots.md)).
 - **Managed free hosting**: Render runs the API and serves the SPA; Neon hosts PostgreSQL (ADR 0006).
 
 ## 3. Building blocks
@@ -111,10 +111,10 @@ sequenceDiagram
   Admin->>Web: Picks configuration version, algorithm, cohort
   Web->>API: POST /admin/runs
   API->>DB: Load configuration version, students, wishes, destinations
-  API->>Domain: Score students with trace (rules engine)
-  API->>Domain: Assign (Gale-Shapley or Boston, seeded tie-breaks)
-  API->>Domain: Compute metrics and blocking pairs
-  API->>DB: Store run with inputs, results, metrics and duration
+  API->>Domain: Score, rank and assign (Gale-Shapley or Boston, seeded draw)
+  Domain-->>API: Assignments with reasons, metrics and blocking pairs
+  API->>DB: Store the input snapshot, unless one with the same hash exists
+  API->>DB: Store the run: version, input hash, engine version, result, result hash, duration
   API-->>Web: Run summary
   Admin->>Web: Opens what-if view for two runs
   Web->>API: GET /admin/runs/compare?a=&b=
@@ -242,7 +242,8 @@ Decisions are recorded as ADRs; see the [decision index](../adr/README.md).
 |---|---|---|
 | `packages/domain` | Nothing outside itself (standard library only) | `apps/*`, `packages/api-client`, any framework or I/O package |
 | `apps/api` application layer | `packages/domain` | API adapters, Fastify, Drizzle, Better Auth, Expo |
-| `apps/api` adapters | Application layer, `packages/domain`, infrastructure packages | Other adapters' internals |
+| `apps/api` contracts (document schemas) | `packages/domain`, Zod | Application layer, adapters, Fastify, Drizzle |
+| `apps/api` adapters | Application layer, contracts, `packages/domain`, infrastructure packages | Other adapters' internals |
 | `apps/web`, `apps/mobile` | `packages/api-client`, `packages/design-tokens`, `packages/domain` types only | `apps/api`, each other |
 | `packages/api-client` | Generated types, `openapi-fetch` | `apps/*`, `packages/domain` |
 | `packages/design-tokens` | Nothing outside itself | `apps/*`, any other package |

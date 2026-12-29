@@ -54,13 +54,15 @@ describe("describeDatabase", () => {
 });
 
 describe("start", () => {
-  it("exits with status 1 when migrations fail, naming the database", async () => {
-    const failure = new Error("connect ECONNREFUSED");
+  it("exits with status 1 when migrations fail, naming the database and the cause", async () => {
+    const failure = new Error("Failed query: CREATE SCHEMA", {
+      cause: new Error("connect ECONNREFUSED"),
+    });
     const { deps, log } = dependencies({ runMigrations: async () => Promise.reject(failure) });
 
     await expect(start(deps)).rejects.toThrow("exit 1");
     expect(log.error).toHaveBeenCalledWith(
-      "Startup failed while applying database migrations to PostgreSQL at db.example:6543/pmi:",
+      "Startup failed while applying database migrations to PostgreSQL at db.example:6543/pmi (connect ECONNREFUSED). Is the database running? `pnpm dev` starts it in Docker.",
       failure,
     );
   });

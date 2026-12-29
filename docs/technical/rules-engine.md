@@ -68,15 +68,18 @@ A configuration is one JSON document. The complete standard one is `data/rule-co
 | Field | Rule |
 |---|---|
 | `formatVersion` | Always 1 |
-| `criteria[].key` | Unique |
+| `criteria[].key`, `bonuses[].key` | Unique; lowercase letters, digits, dots and hyphens, starting with a letter |
+| `criteria[].label`, `bonuses[].label` | 1 to 100 characters |
+| `criteria` | At least one |
 | `criteria[].scale` | `zeroAt` and `hundredAt` must differ |
-| `criteria[].weight` | At least one criterion has a positive weight; weights need not add up to 100 |
+| `criteria[].default` | Required, on the raw scale |
+| `criteria[].weight` | A whole number from 0 to 100. At least one criterion has a positive weight; weights need not add up to 100 |
 | `criteria[].threshold` | Optional limit on the raw value; a value equal to the limit passes |
-| `bonuses[].key` | Unique |
-| `bonuses[].when[]` | A `student` condition refers to an existing criterion and compares its raw value |
+| `bonuses[].points` | A whole number from 1 to 100 |
+| `bonuses[].when[]` | At least one condition. A `student` condition refers to an existing criterion and compares its raw value |
 | `tieBreaks[]` | Existing criteria, each listed once |
 
-When a configuration breaks several of these rules, the error lists every problem with its path, for example `criteria.1.key`.
+Unknown fields are refused. An invalid configuration is never stored; the error gives the path of each problem, for example `criteria.1.key`. Types, ranges and unknown fields are checked first, then references and duplicates.
 
 ### Choose a bonus level
 

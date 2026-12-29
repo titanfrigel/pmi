@@ -17,6 +17,13 @@ module.exports = {
       to: { pathNot: ["^apps/api/src/application/", "^packages/domain/"] },
     },
     {
+      name: "contracts-zod-and-domain",
+      comment: "Contracts describe documents with Zod and domain types; any adapter may use them.",
+      severity: "error",
+      from: { path: "^apps/api/src/contracts/", pathNot: "\\.test\\.tsx?$" },
+      to: { pathNot: ["^apps/api/src/contracts/", "^packages/domain/", "node_modules/zod/"] },
+    },
+    {
       name: "adapters-not-each-other",
       comment: "An adapter does not reach into another adapter; the composition root wires them.",
       severity: "error",
