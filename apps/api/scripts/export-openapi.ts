@@ -1,5 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { drizzle } from "drizzle-orm/node-postgres";
+import { createAccountStore } from "../src/adapters/persistence/accounts.ts";
 import { buildApp } from "../src/app.ts";
 import { loadConfig } from "../src/config.ts";
 
@@ -21,11 +23,15 @@ const config = loadConfig({
   NODE_ENV: "production",
   DATABASE_URL: "postgres://openapi:openapi@localhost:5432/openapi",
   LOG_LEVEL: "fatal",
+  BETTER_AUTH_SECRET: "the OpenAPI export signs no session",
+  BETTER_AUTH_URL: "http://localhost:3000",
+  DEMO_PASSWORD: "not used by the export",
 });
 const app = await buildApp({
   config,
   readiness: { check: async () => {} },
   destinations: { list: async () => [] },
+  accounts: createAccountStore(drizzle.mock()),
 });
 await app.ready();
 const document = sortKeys(app.swagger() as unknown as Json);

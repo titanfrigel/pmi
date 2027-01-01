@@ -51,12 +51,21 @@ The API reads its configuration from environment variables, validated at start-u
 | Variable | Purpose | Default |
 |---|---|---|
 | `DATABASE_URL` | PostgreSQL connection string | required |
-| `NODE_ENV` | `development`, `test` or `production`; production hides `/api/docs` | `development` |
+| `BETTER_AUTH_SECRET` | Signs the session cookies; at least 32 random characters, for example from `openssl rand -base64 32`. Changing it signs everyone out | required |
+| `BETTER_AUTH_URL` | Address of the web app as people open it; sign-in from any other origin is refused | required |
+| `DEMO_PASSWORD` | Password, 12 to 128 characters, of the demo accounts `student@demo.example` and `admin@demo.example` | required |
+| `NODE_ENV` | `development`, `test` or `production`; production hides `/api/docs` and sends the session cookie over HTTPS only | `development` |
 | `PORT`, `HOST` | Listening address | `3000`, `0.0.0.0` |
 | `LOG_LEVEL` | Fastify log level | `info` |
 | `WEB_DIST_DIR` | Web build served by the API, relative to `apps/api` | unset: API only |
 
-The API applies pending database migrations at start-up.
+The API applies pending database migrations at start-up, then creates the demo accounts that are missing. It leaves existing ones alone, so changing `DEMO_PASSWORD` later does not change their password.
+
+### Sign-in
+
+[Better Auth](https://www.better-auth.com/docs) handles `POST /api/auth/sign-in/email` and `POST /api/auth/sign-out`. Its other endpoints, such as sign-up and password change, are not exposed. A route opens to chosen roles with `onRequest: app.requireRole("admin")`, which answers 401 or 403 and sets `request.user`.
+
+Sign-in is limited to 3 attempts in 10 seconds per client address, counted in the memory of the API process. The address comes from the `CF-Connecting-IP` header: [every request to Render passes through Cloudflare](https://render.com/docs/uptime-best-practices), which [sets it](https://developers.cloudflare.com/fundamentals/reference/http-headers/#cf-connecting-ip). Behind another proxy, change the header in `apps/api/src/adapters/auth/auth.ts`; without it, all clients share one counter in production.
 
 ### CI/CD
 
@@ -74,7 +83,7 @@ The API and the web app run as one Render web service; the database is on Neon (
    - Runtime: Node. Render reads the Node version from `.node-version`.
    - Build command: `npm install --global --prefix "$HOME/.local" pnpm@12.26.0 && export PATH="$HOME/.local/bin:$PATH" && pnpm install --frozen-lockfile && pnpm build`. Render's global Node folder is read-only, so pnpm goes into a user prefix placed first on `PATH`, where the build's nested `pnpm` calls find it too.
    - Start command: `cd apps/api && NODE_ENV=production node dist/server.js`
-   - Environment: `DATABASE_URL` (the Neon string) and `WEB_DIST_DIR=../web/dist`. `NODE_ENV` is set in the start command, not here, so the build still installs development dependencies.
+   - Environment: `DATABASE_URL` (the Neon string), `WEB_DIST_DIR=../web/dist`, `BETTER_AUTH_SECRET` (a new random value), `BETTER_AUTH_URL` (the public `https://` address of the service) and `DEMO_PASSWORD`. Without them, the API does not start. `NODE_ENV` is set in the start command, not here, so the build still installs development dependencies.
    - Health check path: `/api/health/ready`.
    - Auto-deploy: off, so only a green CI run on `main` deploys.
 3. Copy the service's deploy hook URL into the repository secret `RENDER_DEPLOY_HOOK_URL`.

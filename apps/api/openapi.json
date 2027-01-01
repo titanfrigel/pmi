@@ -903,6 +903,56 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/auth/sign-in/email": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "email": {
+                    "format": "email",
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Default Response"
+          }
+        },
+        "summary": "Sign in",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/auth/sign-out": {
+      "post": {
+        "responses": {
+          "204": {
+            "description": "Default Response"
+          }
+        },
+        "summary": "Sign out",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
     "/api/destinations": {
       "get": {
         "responses": {
@@ -994,6 +1044,51 @@
         "summary": "Readiness check, including the database",
         "tags": [
           "health"
+        ]
+      }
+    },
+    "/api/me": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "email": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "role": {
+                      "enum": [
+                        "student",
+                        "admin"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "email",
+                    "role"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Default Response"
+          }
+        },
+        "summary": "The signed-in user",
+        "tags": [
+          "accounts"
         ]
       }
     }
