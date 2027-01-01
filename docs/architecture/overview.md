@@ -72,7 +72,7 @@ C4Container
 | `packages/domain` | Entities, rules-engine evaluator with trace, Gale-Shapley and Boston, stability checker, seeded generator, metrics | TypeScript, no runtime dependencies | 0011, 0012, 0014 |
 | `packages/api-client` | Types generated from the OpenAPI document and the typed client | openapi-typescript, openapi-fetch | 0007 |
 | `packages/design-tokens` | Colours, type scale, spacing and radii as typed constants and a generated Tailwind theme, read by the web and Android apps | TypeScript, Tailwind CSS 4 theme, no runtime dependencies | 0016 |
-| `data/` | Curated university records with sources and photo licences, imported by the seed | JSON | 0004 |
+| `data/` | Curated university records with sources and photo licences, loaded by the API on start-up | JSON | 0004 |
 | `docs/` | User and technical documentation, ADRs | VitePress | 0013 |
 | Database | Persistent state, Better Auth tables, immutable configuration versions and runs | PostgreSQL (Neon in production, Docker Compose locally) | 0004, 0006 |
 

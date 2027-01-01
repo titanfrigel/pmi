@@ -15,6 +15,13 @@
       "when": 1798126259473,
       "tag": "0001_immutable_rows",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798805825316,
+      "tag": "0002_destinations",
+      "breakpoints": true
     }
   ]
 }

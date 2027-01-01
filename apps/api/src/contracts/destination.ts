@@ -104,3 +104,5 @@ export const destinationSchema = z.strictObject({
   }),
   contentReviewed: z.boolean(),
 });
+
+export type Destination = z.infer<typeof destinationSchema>;

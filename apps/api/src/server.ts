@@ -1,4 +1,5 @@
 import { createDatabase } from "./adapters/persistence/database.ts";
+import { importDestinations } from "./adapters/persistence/destination-store.ts";
 import { runMigrations } from "./adapters/persistence/migrate.ts";
 import { type AppConfig, ConfigError, loadConfig } from "./config.ts";
 import { start } from "./startup.ts";
@@ -19,6 +20,7 @@ const app = await start({
   config: readConfig(),
   runMigrations,
   createDatabase,
+  importDestinations,
   exit: (code) => process.exit(code),
   log: { error: console.error, warn: console.warn },
 });

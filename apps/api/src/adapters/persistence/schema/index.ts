@@ -5,3 +5,4 @@ export {
   ruleConfigurations,
   ruleConfigurationVersions,
 } from "./assignment.ts";
+export { destinations } from "./destination.ts";
