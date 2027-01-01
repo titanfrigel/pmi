@@ -2,6 +2,7 @@ import type { FastifyInstance } from "fastify";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Database } from "./adapters/persistence/database.ts";
 import type { AppConfig } from "./config.ts";
+import { destinationSchema } from "./contracts/destination.ts";
 import { describeDatabase, type StartupDependencies, start } from "./startup.ts";
 
 const config: AppConfig = {
@@ -13,9 +14,11 @@ const config: AppConfig = {
   webDistDir: undefined,
 };
 
-function fakeDatabase(check: () => Promise<void>): Database {
-  return { db: {} as Database["db"], readiness: { check }, close: async () => {} };
-}
+const fakeDatabase: Database = {
+  db: {} as Database["db"],
+  readiness: { check: async () => {} },
+  close: async () => {},
+};
 
 class ExitCalled extends Error {}
 
@@ -24,7 +27,8 @@ function dependencies(overrides: Partial<StartupDependencies> = {}) {
   const deps: StartupDependencies = {
     config,
     runMigrations: async () => {},
-    createDatabase: () => fakeDatabase(async () => {}),
+    createDatabase: () => fakeDatabase,
+    importDestinations: async () => {},
     exit: (code) => {
       throw new ExitCalled(`exit ${code}`);
     },
@@ -67,32 +71,14 @@ describe("start", () => {
     );
   });
 
-  it("warns, naming the database, when it is unreachable at startup, and still listens", async () => {
+  it("exits with status 1 when a destination is invalid, naming the file and the field", async () => {
     const { deps, log } = dependencies({
-      createDatabase: () => fakeDatabase(async () => Promise.reject(new Error("ECONNREFUSED"))),
+      importDestinations: async () => void destinationSchema.pick({ id: true }).parse({ id: 0 }),
     });
 
-    app = await start(deps);
-
-    expect(app.server.listening).toBe(true);
-    expect(log.warn).toHaveBeenCalledWith(
-      "PostgreSQL at db.example:6543/pmi is unreachable (ECONNREFUSED); /api/health/ready answers 503 until it is. Is the database running? `pnpm dev` starts it in Docker.",
-    );
-    expect(log.error).not.toHaveBeenCalled();
-  });
-
-  it("reports the underlying cause of a wrapped query error", async () => {
-    const wrapped = new Error("Failed query: select 1\nparams: ", {
-      cause: new Error("connect ECONNREFUSED 127.0.0.1:1"),
-    });
-    const { deps, log } = dependencies({
-      createDatabase: () => fakeDatabase(async () => Promise.reject(wrapped)),
-    });
-
-    app = await start(deps);
-
-    expect(log.warn).toHaveBeenCalledWith(
-      expect.stringContaining("is unreachable (connect ECONNREFUSED 127.0.0.1:1);"),
+    await expect(start(deps)).rejects.toThrow("exit 1");
+    expect(log.error).toHaveBeenCalledWith(
+      "Startup failed while loading data/destinations.json into PostgreSQL at db.example:6543/pmi (✖ Too small: expected number to be >0\n  → at id).",
     );
   });
 
@@ -101,7 +87,7 @@ describe("start", () => {
     const { deps, log } = dependencies({
       createDatabase: (_url, options) => {
         reportIdleError = options.onIdleClientError;
-        return fakeDatabase(async () => {});
+        return fakeDatabase;
       },
     });
 
@@ -111,13 +97,5 @@ describe("start", () => {
     expect(log.warn).toHaveBeenCalledWith(
       "PostgreSQL at db.example:6543/pmi closed an idle connection (terminating connection).",
     );
-  });
-
-  it("does not warn when the database answers", async () => {
-    const { deps, log } = dependencies();
-
-    app = await start(deps);
-
-    expect(log.warn).not.toHaveBeenCalled();
   });
 });

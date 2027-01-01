@@ -2,6 +2,17 @@
 
 The PostgreSQL tables, their fields and their meaning. The definitions are in `apps/api/src/adapters/persistence/schema`, and the migrations in `apps/api/drizzle`. The API applies pending migrations when it starts.
 
+## Destinations
+
+### `destinations`
+
+The partner destinations of the catalogue. At each start the API makes the table match `data/destinations.json`, and it does not start if the file is invalid.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `id` | integer | Primary key: the `id` of the record |
+| `document` | jsonb | The whole record, with the fields described in [`data/README.md`](https://github.com/titanfrigel/pmi/blob/dev/data/README.md#fields) |
+
 ## Rule configurations and assignment runs
 
 ```mermaid

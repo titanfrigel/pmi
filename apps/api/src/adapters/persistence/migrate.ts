@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { sql } from "drizzle-orm";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { createDatabase, type PoolOptions } from "./database.ts";
 
@@ -22,7 +23,11 @@ export async function runMigrations(
   if (!existsSync(`${source.migrationsFolder}/meta/_journal.json`)) return;
   const database = createDatabase(url, poolOptions);
   try {
-    await migrate(database.db, source);
+    await database.db.transaction(async (lock) => {
+      // drizzle takes no lock, so two instances starting together would apply the same migration.
+      await lock.execute(sql`select pg_advisory_xact_lock(hashtext('pmi migrations'))`);
+      await migrate(database.db, source);
+    });
   } finally {
     await database.close();
   }

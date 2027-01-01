@@ -22,9 +22,11 @@ describe.skipIf(url === undefined)("database (integration)", () => {
     }
   });
 
-  it("applies migrations once, even when run twice", async () => {
-    await runMigrations(url as string, poolOptions, probe);
-    await runMigrations(url as string, poolOptions, probe);
+  it("applies migrations once, even when two instances start together", async () => {
+    await Promise.all([
+      runMigrations(url as string, poolOptions, probe),
+      runMigrations(url as string, poolOptions, probe),
+    ]);
 
     const database = createDatabase(url as string, poolOptions);
     try {
