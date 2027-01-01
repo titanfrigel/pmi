@@ -5,6 +5,7 @@ import { Button } from "../../components/ui/button.tsx";
 import { Field, FieldLabel } from "../../components/ui/field.tsx";
 import { NativeSelect, NativeSelectOption } from "../../components/ui/native-select.tsx";
 import { type Destination, formatEnglish, formatEuros, formatLevels } from "./destination.ts";
+import { DestinationMap } from "./destination-map.tsx";
 
 // No history entry per filter and no scrolling. Without `flushSync`, a select loses fast key presses.
 const inPlace = { replace: true, preventScrollReset: true, flushSync: true };
@@ -141,10 +142,13 @@ export function DestinationsPage() {
             </Button>
           )}
         </div>
+        <DestinationMap destinations={filtered} />
         {filtered.length === 0 && (
-          <p>No destination matches all your filters. Change one of them, or clear them all.</p>
+          <p className="mt-4">
+            No destination matches all your filters. Change one of them, or clear them all.
+          </p>
         )}
-        <ul className="divide-y overflow-hidden rounded-xl bg-card">
+        <ul className="mt-4 divide-y overflow-hidden rounded-xl bg-card">
           {filtered.map((destination) => (
             <DestinationRow key={destination.slug} {...destination} />
           ))}

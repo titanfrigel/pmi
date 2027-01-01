@@ -16,7 +16,7 @@ All services run on free plans (ADR [0006](../adr/0006-hosting.md)). Limits were
 | [Package registries](#package-registries) | npm packages, Docker images, Android build dependencies | In use | None (anonymous) | [0003](../adr/0003-package-manager-and-monorepo.md) |
 | [Wikimedia Commons](#wikimedia-commons) | Photos on the destination pages | In use | None (no key) | [Dataset](https://github.com/titanfrigel/pmi/blob/dev/data/README.md#photos) |
 | [Expo push service](#expo-push-service) | Result notifications on Android | Planned (M5) | To be created | [0009](../adr/0009-result-notifications.md) |
-| [OpenFreeMap](#openfreemap) | Map tiles on web and mobile | Planned (M4) | None (no key) | [0010](../adr/0010-maps-and-tiles.md) |
+| [OpenFreeMap](#openfreemap) | Map tiles on web and mobile | In use on web, planned on mobile | None (no key) | [0010](../adr/0010-maps-and-tiles.md) |
 
 ## GitHub
 
@@ -69,4 +69,4 @@ All services run on free plans (ADR [0006](../adr/0006-hosting.md)). Limits were
 
 ## OpenFreeMap
 
-- Planned with the map (M4): vector tiles from the public OpenFreeMap instance, with no key and no request limit. Offline tile downloads must stay under 3,000 tiles and 50 MB and send a unique User-Agent. There is no SLA; the list view keeps the catalogue usable if tiles fail.
+- The web map loads its style and vector tiles from the public OpenFreeMap instance, with no key and no request limit; the mobile map will too. Offline tile downloads must stay under 3,000 tiles and 50 MB and send a unique User-Agent. There is no SLA; the list view keeps the catalogue usable if tiles fail.
