@@ -2,7 +2,7 @@
 
 The colours and fonts of Gale Institute, for the web app, the Android app and the documentation ([FR-1](../product/requirements.md), [NFR-7](../product/requirements.md)). The name, tone of voice and logo are on the [school identity](./index.md) page.
 
-In the code, these values live in `packages/design-tokens/src/tokens.ts` ([ADR 0016](../adr/0016-design-tokens-and-styling.md)), which also holds the spacing unit (4 px) and the corner radii (8 px for buttons and inputs, 12 px for rows and tiles, 16 px for web cards). `pnpm tokens` regenerates the Tailwind theme both apps read. A test compares the palette and contrast tables below with the code and recomputes every ratio.
+In the code, these values live in `packages/design-tokens/src/tokens.ts` ([ADR 0016](../adr/0016-design-tokens-and-styling.md), [ADR 0018](../adr/0018-token-names-that-follow-shadcn-ui.md)), which also holds the spacing unit (4 px) and the corner radii (8 px for buttons and inputs, 12 px for rows and tiles, 16 px for web cards). `pnpm tokens` regenerates the Tailwind theme both apps read. A test compares the palette and contrast tables below with the code and recomputes every ratio.
 
 ## Palette
 
@@ -15,10 +15,10 @@ A navy and orange identity on a blue-grey background. Pages are never plain whit
 | Name | Value | Use |
 |---|---|---|
 | `ink` | `#10233F` | Body text and headings on light backgrounds; dark bands and headers |
-| `accent` | `#C2410C` | The one primary action of a view (white text), rank 1, the current step |
-| `accent-strong` | `#9A3412` | Accent text and links on light and tinted backgrounds |
-| `accent-on-ink` | `#FB923C` | Primary action and selected state on `ink` (with `ink` text) |
-| `highlight-on-ink` | `#FDBA74` | Eyebrows, links and focus rings on `ink` |
+| `brand` | `#C2410C` | The one primary action of a view (white text), rank 1, the current step |
+| `brand-strong` | `#9A3412` | Accent text and links on light and tinted backgrounds; hover state of the primary action |
+| `brand-on-ink` | `#FB923C` | Primary action and selected state on `ink` (with `ink` text) |
+| `highlight-on-ink` | `#FDBA74` | Eyebrows, links and focus rings on `ink`; hover state of the primary action on `ink` |
 
 ### Neutrals
 
@@ -38,9 +38,9 @@ A navy and orange identity on a blue-grey background. Pages are never plain whit
 
 | Name | Value | Use |
 |---|---|---|
-| `accent-tint` | `#FFEDD5` | Explanations, the fictional-partnerships notice, highlighted tiles |
-| `accent-tint-soft` | `#FFF7ED` | Selected rows and cards on light backgrounds |
-| `notice-text` | `#7C2D12` | Text on `accent-tint` |
+| `brand-tint` | `#FFEDD5` | Explanations, the fictional-partnerships notice, highlighted tiles |
+| `brand-tint-soft` | `#FFF7ED` | Selected rows and cards on light backgrounds |
+| `notice-text` | `#7C2D12` | Text on `brand-tint` |
 
 ### States
 
@@ -77,16 +77,18 @@ WCAG 2.2 AA asks for at least 4.5:1 for text, 3:1 for large text, and 3:1 for in
 | `ink-muted` | `surface` | 6.50:1 | Text | 4.5:1 | Pass |
 | `ink-muted` | `surface-muted` | 6.92:1 | Text | 4.5:1 | Pass |
 | `ink-subtle` | `surface` | 8.88:1 | Text | 4.5:1 | Pass |
-| `ink-subtle` | `accent-tint` | 9.04:1 | Text | 4.5:1 | Pass |
+| `ink-subtle` | `brand-tint` | 9.04:1 | Text | 4.5:1 | Pass |
 | `on-ink` | `ink` | 15.74:1 | Text | 4.5:1 | Pass |
 | `on-ink-muted` | `ink` | 10.60:1 | Text | 4.5:1 | Pass |
 | `highlight-on-ink` | `ink` | 9.33:1 | Text | 4.5:1 | Pass |
-| `ink` | `accent-on-ink` | 6.95:1 | Text | 4.5:1 | Pass |
-| `on-ink` | `accent` | 5.18:1 | Text | 4.5:1 | Pass |
-| `accent-strong` | `surface-card` | 7.31:1 | Text | 4.5:1 | Pass |
-| `accent-strong` | `surface` | 6.27:1 | Text | 4.5:1 | Pass |
-| `accent-strong` | `accent-tint-soft` | 6.88:1 | Text | 4.5:1 | Pass |
-| `notice-text` | `accent-tint` | 8.18:1 | Text | 4.5:1 | Pass |
+| `ink` | `brand-on-ink` | 6.95:1 | Text | 4.5:1 | Pass |
+| `ink` | `highlight-on-ink` | 9.33:1 | Text | 4.5:1 | Pass |
+| `on-ink` | `brand` | 5.18:1 | Text | 4.5:1 | Pass |
+| `on-ink` | `brand-strong` | 7.31:1 | Text | 4.5:1 | Pass |
+| `brand-strong` | `surface-card` | 7.31:1 | Text | 4.5:1 | Pass |
+| `brand-strong` | `surface` | 6.27:1 | Text | 4.5:1 | Pass |
+| `brand-strong` | `brand-tint-soft` | 6.88:1 | Text | 4.5:1 | Pass |
+| `notice-text` | `brand-tint` | 8.18:1 | Text | 4.5:1 | Pass |
 | `success` | `success-tint` | 6.49:1 | Text | 4.5:1 | Pass |
 | `success` | `surface-card` | 7.13:1 | Text | 4.5:1 | Pass |
 | `error` | `error-tint` | 5.30:1 | Text | 4.5:1 | Pass |
@@ -98,8 +100,8 @@ WCAG 2.2 AA asks for at least 4.5:1 for text, 3:1 for large text, and 3:1 for in
 | `focus` | `surface-card` | 5.18:1 | UI component | 3:1 | Pass |
 | `focus` | `surface` | 4.44:1 | UI component | 3:1 | Pass |
 | `highlight-on-ink` | `ink` | 9.33:1 | UI component | 3:1 | Pass |
-| `accent` | `surface-card` | 5.18:1 | UI component | 3:1 | Pass |
-| `accent-on-ink` | `ink` | 6.95:1 | UI component | 3:1 | Pass |
+| `brand` | `surface-card` | 5.18:1 | UI component | 3:1 | Pass |
+| `brand-on-ink` | `ink` | 6.95:1 | UI component | 3:1 | Pass |
 
 A pair not in this table is not used. Adding one means computing its ratio and adding it here.
 

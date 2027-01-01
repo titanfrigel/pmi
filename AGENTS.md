@@ -66,6 +66,7 @@ See the architecture overview for the layers:
 - Rule configurations and published runs are immutable; changes create new versions.
 - Every real data point carries its source; every photo its author and licence; no logos, no reference to any existing school.
 - UI meets WCAG 2.2 AA; the map always has an equivalent list view.
+- Web UI uses the shadcn/ui components in `apps/web/src/components/ui`; add and adapt one as described in `docs/technical/web-design-system.md`.
 
 ## Documentation
 

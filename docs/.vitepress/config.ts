@@ -38,6 +38,7 @@ export default defineConfig({
           { text: "Data model", link: "/technical/data-model" },
           { text: "Rules engine", link: "/technical/rules-engine" },
           { text: "Assignment algorithms", link: "/technical/algorithms" },
+          { text: "Web design system", link: "/technical/web-design-system" },
           { text: "External services", link: "/technical/external-services" },
         ],
       },

@@ -22,18 +22,18 @@ The SVG files and their uses are on the [school identity](./index.md#logo) page.
 
 ![Gale Institute colour palette: brand, neutral, tint and state colours with their names and hex values](./palette.svg)
 
-Navy `ink` and orange `accent` on a blue-grey `surface`: pages are never plain white. One orange primary action per view. Colour never carries meaning alone: a word, an icon or a number goes with it.
+Navy `ink` and orange `brand` on a blue-grey `surface`: pages are never plain white. One orange primary action per view. Colour never carries meaning alone: a word, an icon or a number goes with it.
 
 | Pair | Ratio |
 |---|---|
 | `ink` on `surface` | 13.50:1 |
 | `ink-muted` on `surface-card` | 7.58:1 |
-| `on-ink` (white) on `accent` | 5.18:1 |
-| `accent-strong` on `surface-card` | 7.31:1 |
+| `on-ink` (white) on `brand` | 5.18:1 |
+| `brand-strong` on `surface-card` | 7.31:1 |
 | `highlight-on-ink` on `ink` | 9.33:1 |
 | `focus` ring on `surface` | 4.44:1 |
 
-Every pair the interface uses meets WCAG 2.2 AA: [all 30 pairs](./colour-and-type.md#contrast).
+Every pair the interface uses meets WCAG 2.2 AA: [all 32 pairs](./colour-and-type.md#contrast).
 
 ## Typography
 

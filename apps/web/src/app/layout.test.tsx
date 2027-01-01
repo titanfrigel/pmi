@@ -12,11 +12,22 @@ describe("Layout", () => {
     expect(main).toHaveAttribute("tabindex", "-1");
   });
 
-  it("states that the partnerships are fictional, in English and French", async () => {
-    renderRoute("/");
-    const footer = await screen.findByRole("contentinfo");
-    expect(footer).toHaveTextContent("Educational project: fictional partnerships");
-    const french = footer.querySelector('[lang="fr"]');
-    expect(french).toHaveTextContent("« Projet pédagogique : partenariats fictifs »");
+  it.each(["/", "/does-not-exist"])(
+    "states on %s that the partnerships are fictional",
+    async (path) => {
+      renderRoute(path);
+      const banner = await screen.findByRole("banner");
+      expect(banner).toHaveTextContent("Educational project: fictional partnerships");
+      const french = banner.querySelector('[lang="fr"]');
+      expect(french).toHaveTextContent("« Projet pédagogique : partenariats fictifs »");
+    },
+  );
+
+  it("links the school logo to the home page", async () => {
+    renderRoute("/does-not-exist");
+    expect(await screen.findByRole("link", { name: "Gale Institute" })).toHaveAttribute(
+      "href",
+      "/",
+    );
   });
 });
