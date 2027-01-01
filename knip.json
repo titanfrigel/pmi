@@ -1,7 +1,10 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
-    ".": {}
+    ".": {},
+    "apps/web": {
+      "entry": ["src/components/ui/*.tsx"]
+    }
   },
   "ignore": [".github/scripts/senior-standards/**"],
   "ignoreBinaries": ["gitleaks"]

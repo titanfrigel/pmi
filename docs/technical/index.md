@@ -18,6 +18,10 @@ The [architecture overview](../architecture/overview.md) and the [decision recor
 
 [Assignment algorithms](algorithms.md): Gale-Shapley and Boston, a worked example, the stability check, their complexity and measured results.
 
+## Web design system
+
+[Web design system](web-design-system.md): the components of the web app, how they use the design tokens, and how to add one.
+
 ## API reference
 
 The OpenAPI document generated from the API (`apps/api/openapi.json`), browsable at `/api/docs` outside production.
