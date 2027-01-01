@@ -1,6 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { Database, PoolOptions } from "./adapters/persistence/database.ts";
+import { createDestinationStore } from "./adapters/persistence/destination-store.ts";
 import { buildApp } from "./app.ts";
 import type { AppConfig } from "./config.ts";
 
@@ -57,7 +58,11 @@ export async function start(deps: StartupDependencies): Promise<FastifyInstance>
     return deps.exit(1);
   }
 
-  const app = await buildApp({ config, readiness: database.readiness });
+  const app = await buildApp({
+    config,
+    readiness: database.readiness,
+    destinations: createDestinationStore(database.db),
+  });
   app.addHook("onClose", () => database.close());
 
   await app.listen({ port: config.port, host: config.host });

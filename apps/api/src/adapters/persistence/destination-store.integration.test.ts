@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createDatabase, type Database } from "./database.ts";
-import { importDestinations } from "./destination-store.ts";
+import { createDestinationStore, importDestinations } from "./destination-store.ts";
 import { runMigrations } from "./migrate.ts";
 import { destinations } from "./schema/index.ts";
 
@@ -14,10 +14,7 @@ const file = JSON.parse(
 
 describe.skipIf(url === undefined)("destination store (integration)", () => {
   let database: Database;
-  const list = async () => {
-    const rows = await database.db.select().from(destinations).orderBy(destinations.id);
-    return rows.map((row) => row.document);
-  };
+  const list = () => createDestinationStore(database.db).list();
   /** PostgreSQL gives a row another `xmin` each time it is written. */
   const rowVersions = () =>
     database.db

@@ -1,6 +1,901 @@
 {
   "components": {
-    "schemas": {}
+    "schemas": {
+      "Destination": {
+        "additionalProperties": false,
+        "properties": {
+          "contentReviewed": {
+            "type": "boolean"
+          },
+          "costOfLiving": {
+            "additionalProperties": false,
+            "properties": {
+              "cityBand": {
+                "enum": [
+                  "large",
+                  "regional"
+                ],
+                "type": "string"
+              },
+              "foodEur": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "housingEur": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "monthlyTotalEur": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "transportEur": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "housingEur",
+              "foodEur",
+              "transportEur",
+              "monthlyTotalEur",
+              "cityBand"
+            ],
+            "type": "object"
+          },
+          "description": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "fictional": {
+            "additionalProperties": false,
+            "properties": {
+              "extraFeesEurPerYear": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "requirements": {
+                "additionalProperties": false,
+                "properties": {
+                  "english": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "ielts": {
+                        "maximum": 9,
+                        "minimum": 0,
+                        "multipleOf": 0.5,
+                        "type": "number"
+                      },
+                      "toeic": {
+                        "maximum": 990,
+                        "minimum": 10,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "ielts",
+                      "toeic"
+                    ],
+                    "type": "object"
+                  },
+                  "gpa": {
+                    "maximum": 4,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "localLanguage": {
+                    "anyOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "language": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "level": {
+                            "enum": [
+                              "A1",
+                              "A2",
+                              "B1",
+                              "B2",
+                              "C1",
+                              "C2"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "language",
+                          "level"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "gpa",
+                  "english",
+                  "localLanguage"
+                ],
+                "type": "object"
+              },
+              "seats": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "selectivityTier": {
+                "maximum": 5,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "stay": {
+                "additionalProperties": false,
+                "properties": {
+                  "duration": {
+                    "enum": [
+                      "One semester",
+                      "Full academic year",
+                      "One semester or full academic year"
+                    ],
+                    "type": "string"
+                  },
+                  "period": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "duration",
+                  "period"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "selectivityTier",
+              "seats",
+              "requirements",
+              "stay",
+              "extraFeesEurPerYear"
+            ],
+            "type": "object"
+          },
+          "fieldsTaught": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "id": {
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "type": "integer"
+          },
+          "localLife": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "location": {
+            "additionalProperties": false,
+            "properties": {
+              "city": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "continent": {
+                "enum": [
+                  "Africa",
+                  "Asia",
+                  "Europe",
+                  "North America",
+                  "Oceania",
+                  "South America"
+                ],
+                "type": "string"
+              },
+              "country": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "countryCode": {
+                "pattern": "^[A-Z]{3}$",
+                "type": "string"
+              },
+              "latitude": {
+                "maximum": 90,
+                "minimum": -90,
+                "type": "number"
+              },
+              "longitude": {
+                "maximum": 180,
+                "minimum": -180,
+                "type": "number"
+              }
+            },
+            "required": [
+              "city",
+              "country",
+              "countryCode",
+              "continent",
+              "latitude",
+              "longitude"
+            ],
+            "type": "object"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "photos": {
+            "additionalProperties": false,
+            "properties": {
+              "campus": {
+                "additionalProperties": false,
+                "properties": {
+                  "alt": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "author": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "license": {
+                    "enum": [
+                      "CC0",
+                      "CC BY 2.0",
+                      "CC BY 2.5",
+                      "CC BY 3.0",
+                      "CC BY 4.0",
+                      "CC BY-SA 2.0",
+                      "CC BY-SA 2.0 uk",
+                      "CC BY-SA 2.5",
+                      "CC BY-SA 3.0",
+                      "CC BY-SA 3.0 de",
+                      "CC BY-SA 4.0",
+                      "FAL",
+                      "KOGL Type 1",
+                      "Attribution",
+                      "Copyrighted free use",
+                      "Public domain"
+                    ],
+                    "type": "string"
+                  },
+                  "licenseUrl": {
+                    "anyOf": [
+                      {
+                        "format": "uri",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "page": {
+                    "format": "uri",
+                    "type": "string"
+                  },
+                  "url": {
+                    "format": "uri",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "url",
+                  "page",
+                  "author",
+                  "license",
+                  "licenseUrl",
+                  "alt"
+                ],
+                "type": "object"
+              },
+              "city": {
+                "additionalProperties": false,
+                "properties": {
+                  "alt": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "author": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "license": {
+                    "enum": [
+                      "CC0",
+                      "CC BY 2.0",
+                      "CC BY 2.5",
+                      "CC BY 3.0",
+                      "CC BY 4.0",
+                      "CC BY-SA 2.0",
+                      "CC BY-SA 2.0 uk",
+                      "CC BY-SA 2.5",
+                      "CC BY-SA 3.0",
+                      "CC BY-SA 3.0 de",
+                      "CC BY-SA 4.0",
+                      "FAL",
+                      "KOGL Type 1",
+                      "Attribution",
+                      "Copyrighted free use",
+                      "Public domain"
+                    ],
+                    "type": "string"
+                  },
+                  "licenseUrl": {
+                    "anyOf": [
+                      {
+                        "format": "uri",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "page": {
+                    "format": "uri",
+                    "type": "string"
+                  },
+                  "url": {
+                    "format": "uri",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "url",
+                  "page",
+                  "author",
+                  "license",
+                  "licenseUrl",
+                  "alt"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "campus",
+              "city"
+            ],
+            "type": "object"
+          },
+          "slug": {
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "sources": {
+            "additionalProperties": false,
+            "properties": {
+              "coordinates": {
+                "format": "uri",
+                "type": "string"
+              },
+              "costOfLiving": {
+                "items": {
+                  "format": "uri",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "description": {
+                "items": {
+                  "format": "uri",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "identity": {
+                "format": "uri",
+                "type": "string"
+              }
+            },
+            "required": [
+              "identity",
+              "coordinates",
+              "description",
+              "costOfLiving"
+            ],
+            "type": "object"
+          },
+          "teachingLanguages": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "website": {
+            "format": "uri",
+            "type": "string"
+          },
+          "wikidataId": {
+            "pattern": "^Q\\d+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "wikidataId",
+          "website",
+          "location",
+          "description",
+          "fieldsTaught",
+          "teachingLanguages",
+          "localLife",
+          "costOfLiving",
+          "photos",
+          "sources",
+          "fictional",
+          "contentReviewed"
+        ],
+        "type": "object"
+      },
+      "DestinationInput": {
+        "additionalProperties": false,
+        "properties": {
+          "contentReviewed": {
+            "type": "boolean"
+          },
+          "costOfLiving": {
+            "additionalProperties": false,
+            "properties": {
+              "cityBand": {
+                "enum": [
+                  "large",
+                  "regional"
+                ],
+                "type": "string"
+              },
+              "foodEur": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "housingEur": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "monthlyTotalEur": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "transportEur": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "housingEur",
+              "foodEur",
+              "transportEur",
+              "monthlyTotalEur",
+              "cityBand"
+            ],
+            "type": "object"
+          },
+          "description": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "fictional": {
+            "additionalProperties": false,
+            "properties": {
+              "extraFeesEurPerYear": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "requirements": {
+                "additionalProperties": false,
+                "properties": {
+                  "english": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "ielts": {
+                        "maximum": 9,
+                        "minimum": 0,
+                        "multipleOf": 0.5,
+                        "type": "number"
+                      },
+                      "toeic": {
+                        "maximum": 990,
+                        "minimum": 10,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "ielts",
+                      "toeic"
+                    ],
+                    "type": "object"
+                  },
+                  "gpa": {
+                    "maximum": 4,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "localLanguage": {
+                    "anyOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "language": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "level": {
+                            "enum": [
+                              "A1",
+                              "A2",
+                              "B1",
+                              "B2",
+                              "C1",
+                              "C2"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "language",
+                          "level"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "gpa",
+                  "english",
+                  "localLanguage"
+                ],
+                "type": "object"
+              },
+              "seats": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "selectivityTier": {
+                "maximum": 5,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "stay": {
+                "additionalProperties": false,
+                "properties": {
+                  "duration": {
+                    "enum": [
+                      "One semester",
+                      "Full academic year",
+                      "One semester or full academic year"
+                    ],
+                    "type": "string"
+                  },
+                  "period": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "duration",
+                  "period"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "selectivityTier",
+              "seats",
+              "requirements",
+              "stay",
+              "extraFeesEurPerYear"
+            ],
+            "type": "object"
+          },
+          "fieldsTaught": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "id": {
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "type": "integer"
+          },
+          "localLife": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "location": {
+            "additionalProperties": false,
+            "properties": {
+              "city": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "continent": {
+                "enum": [
+                  "Africa",
+                  "Asia",
+                  "Europe",
+                  "North America",
+                  "Oceania",
+                  "South America"
+                ],
+                "type": "string"
+              },
+              "country": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "countryCode": {
+                "pattern": "^[A-Z]{3}$",
+                "type": "string"
+              },
+              "latitude": {
+                "maximum": 90,
+                "minimum": -90,
+                "type": "number"
+              },
+              "longitude": {
+                "maximum": 180,
+                "minimum": -180,
+                "type": "number"
+              }
+            },
+            "required": [
+              "city",
+              "country",
+              "countryCode",
+              "continent",
+              "latitude",
+              "longitude"
+            ],
+            "type": "object"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "photos": {
+            "additionalProperties": false,
+            "properties": {
+              "campus": {
+                "additionalProperties": false,
+                "properties": {
+                  "alt": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "author": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "license": {
+                    "enum": [
+                      "CC0",
+                      "CC BY 2.0",
+                      "CC BY 2.5",
+                      "CC BY 3.0",
+                      "CC BY 4.0",
+                      "CC BY-SA 2.0",
+                      "CC BY-SA 2.0 uk",
+                      "CC BY-SA 2.5",
+                      "CC BY-SA 3.0",
+                      "CC BY-SA 3.0 de",
+                      "CC BY-SA 4.0",
+                      "FAL",
+                      "KOGL Type 1",
+                      "Attribution",
+                      "Copyrighted free use",
+                      "Public domain"
+                    ],
+                    "type": "string"
+                  },
+                  "licenseUrl": {
+                    "anyOf": [
+                      {
+                        "format": "uri",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "page": {
+                    "format": "uri",
+                    "type": "string"
+                  },
+                  "url": {
+                    "format": "uri",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "url",
+                  "page",
+                  "author",
+                  "license",
+                  "licenseUrl",
+                  "alt"
+                ],
+                "type": "object"
+              },
+              "city": {
+                "additionalProperties": false,
+                "properties": {
+                  "alt": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "author": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "license": {
+                    "enum": [
+                      "CC0",
+                      "CC BY 2.0",
+                      "CC BY 2.5",
+                      "CC BY 3.0",
+                      "CC BY 4.0",
+                      "CC BY-SA 2.0",
+                      "CC BY-SA 2.0 uk",
+                      "CC BY-SA 2.5",
+                      "CC BY-SA 3.0",
+                      "CC BY-SA 3.0 de",
+                      "CC BY-SA 4.0",
+                      "FAL",
+                      "KOGL Type 1",
+                      "Attribution",
+                      "Copyrighted free use",
+                      "Public domain"
+                    ],
+                    "type": "string"
+                  },
+                  "licenseUrl": {
+                    "anyOf": [
+                      {
+                        "format": "uri",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "page": {
+                    "format": "uri",
+                    "type": "string"
+                  },
+                  "url": {
+                    "format": "uri",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "url",
+                  "page",
+                  "author",
+                  "license",
+                  "licenseUrl",
+                  "alt"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "campus",
+              "city"
+            ],
+            "type": "object"
+          },
+          "slug": {
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "sources": {
+            "additionalProperties": false,
+            "properties": {
+              "coordinates": {
+                "format": "uri",
+                "type": "string"
+              },
+              "costOfLiving": {
+                "items": {
+                  "format": "uri",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "description": {
+                "items": {
+                  "format": "uri",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "identity": {
+                "format": "uri",
+                "type": "string"
+              }
+            },
+            "required": [
+              "identity",
+              "coordinates",
+              "description",
+              "costOfLiving"
+            ],
+            "type": "object"
+          },
+          "teachingLanguages": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "website": {
+            "format": "uri",
+            "type": "string"
+          },
+          "wikidataId": {
+            "pattern": "^Q\\d+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "wikidataId",
+          "website",
+          "location",
+          "description",
+          "fieldsTaught",
+          "teachingLanguages",
+          "localLife",
+          "costOfLiving",
+          "photos",
+          "sources",
+          "fictional",
+          "contentReviewed"
+        ],
+        "type": "object"
+      }
+    }
   },
   "info": {
     "title": "International mobility platform API",
@@ -8,6 +903,29 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/destinations": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Destination"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Default Response"
+          }
+        },
+        "summary": "Every destination, sorted by id",
+        "tags": [
+          "destinations"
+        ]
+      }
+    },
     "/api/health": {
       "get": {
         "responses": {

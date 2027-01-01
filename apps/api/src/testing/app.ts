@@ -1,4 +1,4 @@
-import { buildApp } from "../app.ts";
+import { type AppDependencies, buildApp } from "../app.ts";
 import type { ReadinessProbe } from "../application/ports/readiness.ts";
 import type { AppConfig } from "../config.ts";
 
@@ -16,6 +16,7 @@ const healthyProbe: ReadinessProbe = { check: async () => {} };
 export function buildTestApp(
   readiness: ReadinessProbe = healthyProbe,
   overrides: Partial<AppConfig> = {},
+  destinations: AppDependencies["destinations"] = { list: async () => [] },
 ) {
-  return buildApp({ config: { ...testConfig, ...overrides }, readiness });
+  return buildApp({ config: { ...testConfig, ...overrides }, readiness, destinations });
 }
