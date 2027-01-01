@@ -1,10 +1,8 @@
-import { createApiClient } from "@pmi/api-client";
 import { useQuery } from "@tanstack/react-query";
 import { Outlet } from "react-router";
 import { PageBand } from "../../components/page-band.tsx";
 import { Button } from "../../components/ui/button.tsx";
-
-const api = createApiClient({ baseUrl: window.location.origin });
+import { api } from "../../lib/api.ts";
 
 /** Loads the destinations, sorted by name, for the catalogue pages below it. */
 export function Catalogue() {
@@ -16,8 +14,6 @@ export function Catalogue() {
       return data.toSorted((a, b) => a.name.localeCompare(b.name));
     },
     staleTime: 5 * 60_000,
-    // By default the query waits for the network when offline, and the page would say "Loading" for ever.
-    networkMode: "always",
   });
 
   if (data) return <Outlet context={data} />;

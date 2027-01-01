@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from "react-router";
 import logo from "../assets/gale-logo-full-reverse.svg";
+import { AccountMenu } from "../features/account/account-menu.tsx";
 import { FictionalNotice } from "./fictional-notice.tsx";
 
 const navLinkClass =
@@ -41,6 +42,9 @@ export function Layout() {
                 Destinations
               </NavLink>
             </nav>
+            <div className="ml-auto flex flex-wrap items-center gap-3 py-3">
+              <AccountMenu />
+            </div>
           </div>
         </div>
       </header>
