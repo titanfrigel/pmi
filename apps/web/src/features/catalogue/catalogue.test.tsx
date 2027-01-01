@@ -4,13 +4,6 @@ import { expectNoAxeViolations } from "../../test/axe.ts";
 import { renderRoute } from "../../test/render-route.tsx";
 import type { Destination } from "./destination.ts";
 
-// The API client keeps the `fetch` it finds when its module loads.
-const fetchMock = vi.hoisted(() => {
-  const mock = vi.fn<() => Promise<Response>>();
-  globalThis.fetch = mock;
-  return mock;
-});
-
 function destination(
   name: string,
   location: Pick<Destination["location"], "city" | "country" | "continent">,
@@ -80,11 +73,16 @@ const destinations = [
   destination("Avila Tech", spain, ["English", "Spanish"], 600, { ielts: 6, toeic: 750 }),
 ];
 
+const answer: typeof fetch = async (request) =>
+  (request as Request).url.endsWith("/api/destinations")
+    ? Response.json(destinations)
+    : Response.json({}, { status: 401 });
+
 const shownNames = async () =>
   (await screen.findAllByRole("heading", { level: 3 })).map((heading) => heading.textContent);
 
 beforeEach(() => {
-  fetchMock.mockReset().mockImplementation(async () => Response.json(destinations));
+  vi.mocked(fetch).mockImplementation(answer);
 });
 
 describe("destination list", () => {
@@ -130,9 +128,11 @@ describe("destination list", () => {
   });
 
   it("says when the destinations did not load, and tries again", async () => {
-    fetchMock.mockImplementationOnce(async () => Response.json({}, { status: 500 }));
+    vi.mocked(fetch).mockImplementation(async () => Response.json({}, { status: 500 }));
     renderRoute("/destinations");
-    fireEvent.click(await screen.findByRole("button", { name: "Try again" }));
+    const again = await screen.findByRole("button", { name: "Try again" });
+    vi.mocked(fetch).mockImplementation(answer);
+    fireEvent.click(again);
     expect(screen.getByRole("main")).toHaveFocus();
     expect(await screen.findByText("4 of 4 destinations")).toBeVisible();
   });

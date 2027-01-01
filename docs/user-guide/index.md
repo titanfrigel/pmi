@@ -4,7 +4,9 @@ The guide for students and administrators (FR-31). Each section is written by th
 
 ## Getting started
 
-Signing in, the demo accounts and the first steps for students and administrators; added with authentication.
+Anyone can browse the destinations. To sign in, select **Sign in** at the top of the page and enter your email and password. There is no sign-up: the school creates the accounts. A session lasts 7 days, and **Sign out** ends it.
+
+The demo accounts are `student@demo.example` and `admin@demo.example`. The project team gives you their password.
 
 ## Step-by-step guide for students
 
