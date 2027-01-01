@@ -1,4 +1,6 @@
+import { Link } from "react-router";
 import { PageBand } from "../components/page-band.tsx";
+import { Button } from "../components/ui/button.tsx";
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card.tsx";
 
 const steps = [
@@ -22,7 +24,11 @@ export function HomePage() {
       <PageBand
         title="Find your place."
         lead="Choose where you will spend your fourth year abroad."
-      />
+      >
+        <Button asChild size="lg">
+          <Link to="/destinations">Browse destinations</Link>
+        </Button>
+      </PageBand>
       <div className="page-width py-10 md:py-14">
         <Card>
           <CardHeader>

@@ -14,6 +14,7 @@ All services run on free plans (ADR [0006](../adr/0006-hosting.md)). Limits were
 | [Renovate](#renovate) | Dependency update pull requests | In use | GitHub app installed on the repository | [0015](../adr/0015-repository-tooling.md) |
 | [OpenSSF Scorecard](#openssf-scorecard) | Weekly supply-chain security score | In use | None (public API) | [0015](../adr/0015-repository-tooling.md) |
 | [Package registries](#package-registries) | npm packages, Docker images, Android build dependencies | In use | None (anonymous) | [0003](../adr/0003-package-manager-and-monorepo.md) |
+| [Wikimedia Commons](#wikimedia-commons) | Photos on the destination pages | In use | None (no key) | [Dataset](https://github.com/titanfrigel/pmi/blob/dev/data/README.md#photos) |
 | [Expo push service](#expo-push-service) | Result notifications on Android | Planned (M5) | To be created | [0009](../adr/0009-result-notifications.md) |
 | [OpenFreeMap](#openfreemap) | Map tiles on web and mobile | Planned (M4) | None (no key) | [0010](../adr/0010-maps-and-tiles.md) |
 
@@ -55,6 +56,12 @@ All services run on free plans (ADR [0006](../adr/0006-hosting.md)). Limits were
 - **npm registry**: every JavaScript dependency, installed by pnpm with a 3-day minimum release age and signature checks in CI (`pnpm audit signatures`).
 - **Docker Hub**: the `postgres:18` image for local development (`compose.yaml`) and the CI database service.
 - **Google Maven and Maven Central**: Android build dependencies, downloaded by Gradle in the `build-android` job.
+
+## Wikimedia Commons
+
+- The browser loads the photos of a destination page straight from Wikimedia, from the addresses in the dataset.
+- **Limits**: Wikimedia refuses a thumbnail width outside its [standard sizes](https://www.mediawiki.org/wiki/Common_thumbnail_sizes). The dataset has 1,920 px files and smaller originals; the web app asks for 960 px instead of 1,920 px.
+- If a photo does not load, its alternative text and its credits stay on the page.
 
 ## Expo push service
 

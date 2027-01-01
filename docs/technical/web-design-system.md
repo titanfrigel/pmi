@@ -19,8 +19,9 @@ The web app uses [shadcn/ui](https://ui.shadcn.com/) components in the `new-york
 | `Button` | Actions. One `default` button per view; `outline`, `secondary` and `ghost` for the others, `destructive` to delete. With `asChild`, it gives a link the look of a button. |
 | `Button variant="link"` | A link in a sentence, always underlined. |
 | `TextField` | A text input with its label, hint and error. |
+| `NativeSelect` | The browser's own list of choices, with a `NativeSelectOption` per choice. Put it in a `Field` with a `FieldLabel`. |
 | `Card` | A white block on the page background. Put a heading element inside `CardTitle`, which is a plain `div`. |
-| `PageBand` | The navy band that opens every page, with its level-1 heading. |
+| `PageBand` | The navy band that opens every page, with its level-1 heading. It also sets the title of the browser tab. `compact` makes it lower and leaves the motif out, so that a list or a record starts higher on the page. |
 
 An error in `TextField` needs a message and a fix. Both are linked to the input, and a screen reader announces them when they appear:
 
