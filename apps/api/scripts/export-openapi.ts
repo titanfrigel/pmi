@@ -22,7 +22,11 @@ const config = loadConfig({
   DATABASE_URL: "postgres://openapi:openapi@localhost:5432/openapi",
   LOG_LEVEL: "fatal",
 });
-const app = await buildApp({ config, readiness: { check: async () => {} } });
+const app = await buildApp({
+  config,
+  readiness: { check: async () => {} },
+  destinations: { list: async () => [] },
+});
 await app.ready();
 const document = sortKeys(app.swagger() as unknown as Json);
 await app.close();

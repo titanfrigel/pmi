@@ -4,6 +4,42 @@
  */
 
 export interface paths {
+    "/api/destinations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every destination, sorted by id */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Destination"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -87,7 +123,176 @@ export interface paths {
 }
 export type webhooks = Record<string, never>;
 export interface components {
-    schemas: never;
+    schemas: {
+        Destination: {
+            contentReviewed: boolean;
+            costOfLiving: {
+                /** @enum {string} */
+                cityBand: "large" | "regional";
+                foodEur: number;
+                housingEur: number;
+                monthlyTotalEur: number;
+                transportEur: number;
+            };
+            description: string;
+            fictional: {
+                extraFeesEurPerYear: number;
+                requirements: {
+                    english: {
+                        ielts: number;
+                        toeic: number;
+                    };
+                    gpa: number;
+                    localLanguage: {
+                        language: string;
+                        /** @enum {string} */
+                        level: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
+                    } | null;
+                };
+                seats: number;
+                selectivityTier: number;
+                stay: {
+                    /** @enum {string} */
+                    duration: "One semester" | "Full academic year" | "One semester or full academic year";
+                    period: string;
+                };
+            };
+            fieldsTaught: string[];
+            id: number;
+            localLife: string;
+            location: {
+                city: string;
+                /** @enum {string} */
+                continent: "Africa" | "Asia" | "Europe" | "North America" | "Oceania" | "South America";
+                country: string;
+                countryCode: string;
+                latitude: number;
+                longitude: number;
+            };
+            name: string;
+            photos: {
+                campus: {
+                    alt: string;
+                    author: string;
+                    /** @enum {string} */
+                    license: "CC0" | "CC BY 2.0" | "CC BY 2.5" | "CC BY 3.0" | "CC BY 4.0" | "CC BY-SA 2.0" | "CC BY-SA 2.0 uk" | "CC BY-SA 2.5" | "CC BY-SA 3.0" | "CC BY-SA 3.0 de" | "CC BY-SA 4.0" | "FAL" | "KOGL Type 1" | "Attribution" | "Copyrighted free use" | "Public domain";
+                    licenseUrl: string | null;
+                    /** Format: uri */
+                    page: string;
+                    /** Format: uri */
+                    url: string;
+                };
+                city: {
+                    alt: string;
+                    author: string;
+                    /** @enum {string} */
+                    license: "CC0" | "CC BY 2.0" | "CC BY 2.5" | "CC BY 3.0" | "CC BY 4.0" | "CC BY-SA 2.0" | "CC BY-SA 2.0 uk" | "CC BY-SA 2.5" | "CC BY-SA 3.0" | "CC BY-SA 3.0 de" | "CC BY-SA 4.0" | "FAL" | "KOGL Type 1" | "Attribution" | "Copyrighted free use" | "Public domain";
+                    licenseUrl: string | null;
+                    /** Format: uri */
+                    page: string;
+                    /** Format: uri */
+                    url: string;
+                };
+            };
+            slug: string;
+            sources: {
+                /** Format: uri */
+                coordinates: string;
+                costOfLiving: string[];
+                description: string[];
+                /** Format: uri */
+                identity: string;
+            };
+            teachingLanguages: string[];
+            /** Format: uri */
+            website: string;
+            wikidataId: string;
+        };
+        DestinationInput: {
+            contentReviewed: boolean;
+            costOfLiving: {
+                /** @enum {string} */
+                cityBand: "large" | "regional";
+                foodEur: number;
+                housingEur: number;
+                monthlyTotalEur: number;
+                transportEur: number;
+            };
+            description: string;
+            fictional: {
+                extraFeesEurPerYear: number;
+                requirements: {
+                    english: {
+                        ielts: number;
+                        toeic: number;
+                    };
+                    gpa: number;
+                    localLanguage: {
+                        language: string;
+                        /** @enum {string} */
+                        level: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
+                    } | null;
+                };
+                seats: number;
+                selectivityTier: number;
+                stay: {
+                    /** @enum {string} */
+                    duration: "One semester" | "Full academic year" | "One semester or full academic year";
+                    period: string;
+                };
+            };
+            fieldsTaught: string[];
+            id: number;
+            localLife: string;
+            location: {
+                city: string;
+                /** @enum {string} */
+                continent: "Africa" | "Asia" | "Europe" | "North America" | "Oceania" | "South America";
+                country: string;
+                countryCode: string;
+                latitude: number;
+                longitude: number;
+            };
+            name: string;
+            photos: {
+                campus: {
+                    alt: string;
+                    author: string;
+                    /** @enum {string} */
+                    license: "CC0" | "CC BY 2.0" | "CC BY 2.5" | "CC BY 3.0" | "CC BY 4.0" | "CC BY-SA 2.0" | "CC BY-SA 2.0 uk" | "CC BY-SA 2.5" | "CC BY-SA 3.0" | "CC BY-SA 3.0 de" | "CC BY-SA 4.0" | "FAL" | "KOGL Type 1" | "Attribution" | "Copyrighted free use" | "Public domain";
+                    licenseUrl: string | null;
+                    /** Format: uri */
+                    page: string;
+                    /** Format: uri */
+                    url: string;
+                };
+                city: {
+                    alt: string;
+                    author: string;
+                    /** @enum {string} */
+                    license: "CC0" | "CC BY 2.0" | "CC BY 2.5" | "CC BY 3.0" | "CC BY 4.0" | "CC BY-SA 2.0" | "CC BY-SA 2.0 uk" | "CC BY-SA 2.5" | "CC BY-SA 3.0" | "CC BY-SA 3.0 de" | "CC BY-SA 4.0" | "FAL" | "KOGL Type 1" | "Attribution" | "Copyrighted free use" | "Public domain";
+                    licenseUrl: string | null;
+                    /** Format: uri */
+                    page: string;
+                    /** Format: uri */
+                    url: string;
+                };
+            };
+            slug: string;
+            sources: {
+                /** Format: uri */
+                coordinates: string;
+                costOfLiving: string[];
+                description: string[];
+                /** Format: uri */
+                identity: string;
+            };
+            teachingLanguages: string[];
+            /** Format: uri */
+            website: string;
+            wikidataId: string;
+        };
+    };
     responses: never;
     parameters: never;
     requestBodies: never;

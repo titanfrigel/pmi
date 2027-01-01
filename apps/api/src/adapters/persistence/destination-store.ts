@@ -2,7 +2,8 @@ import { readFile } from "node:fs/promises";
 import { ne, notInArray, sql } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { z } from "zod";
-import { destinationSchema } from "../../contracts/destination.ts";
+import type { DestinationStore } from "../../application/ports/destinations.ts";
+import { type Destination, destinationSchema } from "../../contracts/destination.ts";
 import { destinations } from "./schema/index.ts";
 
 const file = new URL("../../../../../data/destinations.json", import.meta.url);
@@ -30,4 +31,13 @@ export async function importDestinations(db: NodePgDatabase): Promise<void> {
         setWhere: ne(destinations.document, incoming),
       });
   });
+}
+
+export function createDestinationStore(db: NodePgDatabase): DestinationStore<Destination> {
+  return {
+    async list() {
+      const rows = await db.select().from(destinations).orderBy(destinations.id);
+      return rows.map((row) => row.document);
+    },
+  };
 }
