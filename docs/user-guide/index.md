@@ -12,11 +12,13 @@ Signing in, the demo accounts and the first steps for students and administrator
 
 Open **Destinations** to see the partner universities by name, and filter them by continent, country, teaching language, monthly cost and English level. For the English level, choose the highest one you have reached: the list keeps the universities that ask for that level or less. The filters are part of the page address, so you can bookmark or share a filtered list.
 
+The map above the list shows the same universities. Each point opens the page of its university.
+
 Open a university to see its photos, its fields of study, the cost of living and the sources of this information. The universities are real. The partnerships, seats, requirements, dates and fees are fictional.
 
 ### Other steps
 
-Browsing destinations on the map, entering and ordering wishes, and reading the result; illustrated with screenshots, added with the student features.
+Entering and ordering wishes, and reading the result; illustrated with screenshots, added with the student features.
 
 ## Step-by-step guide for administrators
 
