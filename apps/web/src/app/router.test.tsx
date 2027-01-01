@@ -13,7 +13,10 @@ describe("routes", () => {
   it("renders a not-found page with a way home", async () => {
     const { container } = renderRoute("/does-not-exist");
     expect(await screen.findByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
-    expect(screen.getByRole("link", { name: /home/i })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: "Back to the home page" })).toHaveAttribute(
+      "href",
+      "/",
+    );
     await expectNoAxeViolations(container);
   });
 

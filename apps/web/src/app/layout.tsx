@@ -1,18 +1,21 @@
 import { useEffect, useRef } from "react";
-import { Link, Outlet, useLocation } from "react-router";
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from "react-router";
 import logo from "../assets/gale-logo-full-reverse.svg";
 import { FictionalNotice } from "./fictional-notice.tsx";
+
+const navLinkClass =
+  "flex min-h-11 items-center border-b-3 border-transparent px-3 font-medium text-muted-foreground hover:text-foreground aria-[current]:border-primary aria-[current]:font-semibold aria-[current]:text-foreground";
 
 export function Layout() {
   const mainRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
   const previousPathname = useRef(pathname);
 
-  // Move focus to the new content after client-side navigation (WCAG 2.4.3).
+  // Move focus to the new content after client-side navigation (WCAG 2.4.3); ScrollRestoration scrolls.
   useEffect(() => {
     if (previousPathname.current === pathname) return;
     previousPathname.current = pathname;
-    mainRef.current?.focus();
+    mainRef.current?.focus({ preventScroll: true });
   }, [pathname]);
 
   return (
@@ -25,17 +28,26 @@ export function Layout() {
       </a>
       <header>
         <FictionalNotice />
-        <div className="on-ink">
-          <div className="page-width py-4">
-            <Link to="/" className="inline-block rounded-md py-1">
+        <div className="on-ink border-b border-on-ink/15">
+          <div className="page-width flex flex-wrap gap-x-3">
+            <Link to="/" className="my-4 rounded-md py-1">
               <img src={logo} alt="Gale Institute" width="154" height="42" />
             </Link>
+            <nav aria-label="Main" className="-ml-3 flex">
+              <NavLink to="/" className={navLinkClass}>
+                Home
+              </NavLink>
+              <NavLink to="/destinations" className={navLinkClass}>
+                Destinations
+              </NavLink>
+            </nav>
           </div>
         </div>
       </header>
       <main id="main" tabIndex={-1} ref={mainRef}>
         <Outlet />
       </main>
+      <ScrollRestoration />
     </>
   );
 }
