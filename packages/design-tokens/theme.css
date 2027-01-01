@@ -1,9 +1,9 @@
 /* Generated from src/tokens.ts by "pnpm tokens", do not edit. */
 @theme {
   --color-ink: #10233f;
-  --color-accent: #c2410c;
-  --color-accent-strong: #9a3412;
-  --color-accent-on-ink: #fb923c;
+  --color-brand: #c2410c;
+  --color-brand-strong: #9a3412;
+  --color-brand-on-ink: #fb923c;
   --color-highlight-on-ink: #fdba74;
   --color-surface: #e9eef5;
   --color-surface-card: #ffffff;
@@ -14,8 +14,8 @@
   --color-ink-subtle: #334155;
   --color-on-ink: #ffffff;
   --color-on-ink-muted: #cbd5e1;
-  --color-accent-tint: #ffedd5;
-  --color-accent-tint-soft: #fff7ed;
+  --color-brand-tint: #ffedd5;
+  --color-brand-tint-soft: #fff7ed;
   --color-notice-text: #7c2d12;
   --color-success: #166534;
   --color-success-tint: #dcfce7;
@@ -31,13 +31,15 @@
   --color-card-foreground: var(--color-ink);
   --color-popover: var(--color-surface-card);
   --color-popover-foreground: var(--color-ink);
-  --color-primary: var(--color-accent);
+  --color-primary: var(--color-brand);
   --color-primary-foreground: var(--color-on-ink);
+  --color-primary-strong: var(--color-brand-strong);
   --color-secondary: var(--color-surface-muted);
   --color-secondary-foreground: var(--color-ink);
   --color-muted: var(--color-surface-muted);
   --color-muted-foreground: var(--color-ink-muted);
-  --color-accent-foreground: var(--color-on-ink);
+  --color-accent: var(--color-surface-muted);
+  --color-accent-foreground: var(--color-ink);
   --color-destructive: var(--color-error);
   --color-input: var(--color-border-control);
   --color-ring: var(--color-focus);
@@ -85,9 +87,9 @@
 
   --spacing: 0.25rem;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
 
   --focus-ring-width: 3px;
   --focus-ring-offset: 2px;

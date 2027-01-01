@@ -1,12 +1,12 @@
-// Source of truth for the school identity (ADR 0016). Usage of each value: docs/identity/colour-and-type.md.
+// Source of truth for the school identity (ADR 0016, ADR 0018). Usage of each value: docs/identity/colour-and-type.md.
 // After a change, run `pnpm tokens` to regenerate theme.css.
 
 export const colors = {
   // Brand
   ink: "#10233F",
-  accent: "#C2410C",
-  "accent-strong": "#9A3412",
-  "accent-on-ink": "#FB923C",
+  brand: "#C2410C",
+  "brand-strong": "#9A3412",
+  "brand-on-ink": "#FB923C",
   "highlight-on-ink": "#FDBA74",
   // Neutrals
   surface: "#E9EEF5",
@@ -19,8 +19,8 @@ export const colors = {
   "on-ink": "#FFFFFF",
   "on-ink-muted": "#CBD5E1",
   // Tints
-  "accent-tint": "#FFEDD5",
-  "accent-tint-soft": "#FFF7ED",
+  "brand-tint": "#FFEDD5",
+  "brand-tint-soft": "#FFF7ED",
   "notice-text": "#7C2D12",
   // States
   success: "#166534",
@@ -36,8 +36,9 @@ export type ColorName = keyof typeof colors;
 
 /**
  * Names shadcn/ui and React Native Reusables components expect, mapped onto the palette.
- * `border` and `accent` are missing on purpose: the palette already uses these names. Its `accent`
- * is the strong orange, not the discreet hover background shadcn/ui gives that name.
+ * `accent` is their discreet hover background. `border` is missing because the palette already
+ * uses that name with the same meaning. `primary-strong` is our addition: the hover state of
+ * `primary`, and the colour of links.
  */
 export const semanticColors = {
   background: "surface",
@@ -46,13 +47,15 @@ export const semanticColors = {
   "card-foreground": "ink",
   popover: "surface-card",
   "popover-foreground": "ink",
-  primary: "accent",
+  primary: "brand",
   "primary-foreground": "on-ink",
+  "primary-strong": "brand-strong",
   secondary: "surface-muted",
   "secondary-foreground": "ink",
   muted: "surface-muted",
   "muted-foreground": "ink-muted",
-  "accent-foreground": "on-ink",
+  accent: "surface-muted",
+  "accent-foreground": "ink",
   destructive: "error",
   input: "border-control",
   ring: "focus",
@@ -99,14 +102,14 @@ export const typeScale = {
 /** Every space is a multiple of this unit, in pixels: `p-4` is 16 px. */
 export const spacingUnit = 4;
 
-/** Corner radii in pixels. */
+/** Corner radii in pixels, under the names shadcn/ui components use for the same shapes. */
 export const radii = {
   /** Buttons, inputs, rank badges. */
-  sm: 8,
+  md: 8,
   /** Rows, tiles, mobile cards. */
-  md: 12,
+  lg: 12,
   /** Web cards, hero cards. */
-  lg: 16,
+  xl: 16,
 } as const;
 
 /** Focus ring in pixels. Its colour is `focus` on light backgrounds, `highlight-on-ink` on `ink`. */
