@@ -177,7 +177,7 @@ flowchart LR
 
 ## 6. Cross-cutting concerns
 
-- Authentication and authorization: Better Auth handles sessions, cookies on web and secure storage on mobile (ADR 0005). Authorization lives in the application layer: role checks for admin use cases, ownership by construction through `/me/...` routes.
+- Authentication and authorization: Better Auth handles sessions, cookies on web and secure storage on mobile (ADR 0005). Authorization is our own code: the `requireRole` route hook checks the role, and `/me/...` routes give ownership by construction.
 - Error handling: validate only at I/O boundaries (Zod on HTTP input, on configuration documents and on imported data); the domain throws typed domain errors; one Fastify error handler maps them to RFC 9457 problem details with a field-level `errors` list that clients show next to the field with a fix suggestion.
 - Logging and observability: Fastify's built-in structured logger, with request ids; no personal data, tokens or passwords in logs; human-readable output in development. Run durations are stored with each run for the benchmark.
 - Configuration and secrets: environment variables validated at startup by a Zod schema; `.env.example` documents each one; secrets live in GitHub secrets and Render environment variables, never in the repository.

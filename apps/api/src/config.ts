@@ -9,6 +9,9 @@ export type AppConfig = {
   databaseUrl: string;
   logLevel: (typeof logLevels)[number];
   webDistDir: string | undefined;
+  authSecret: string;
+  authUrl: string;
+  demoPassword: string;
 };
 
 export class ConfigError extends Error {
@@ -25,6 +28,9 @@ const envSchema = z.object({
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
   LOG_LEVEL: z.enum(logLevels).default("info"),
   WEB_DIST_DIR: z.string().min(1).optional(),
+  BETTER_AUTH_SECRET: z.string().min(32),
+  BETTER_AUTH_URL: z.url({ protocol: /^https?$/ }),
+  DEMO_PASSWORD: z.string().min(12).max(128),
 });
 
 /** Reads the API configuration from environment variables; throws ConfigError naming every invalid one. */
@@ -42,5 +48,8 @@ export function loadConfig(env: Record<string, string | undefined>): AppConfig {
     databaseUrl: values.DATABASE_URL,
     logLevel: values.LOG_LEVEL,
     webDistDir: values.WEB_DIST_DIR,
+    authSecret: values.BETTER_AUTH_SECRET,
+    authUrl: values.BETTER_AUTH_URL,
+    demoPassword: values.DEMO_PASSWORD,
   };
 }

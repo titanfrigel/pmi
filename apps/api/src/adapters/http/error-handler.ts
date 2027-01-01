@@ -1,6 +1,7 @@
 import { DomainError } from "@pmi/domain";
 import type { FastifyError, FastifyInstance } from "fastify";
 import { hasZodFastifySchemaValidationErrors } from "fastify-type-provider-zod";
+import { rootCause } from "../../root-cause.ts";
 import { type FieldError, sendProblem } from "./problem-details.ts";
 import { sendAppShell, wantsAppShell } from "./static-routes.ts";
 
@@ -48,7 +49,7 @@ export function registerErrorHandling(app: FastifyInstance, options: ErrorHandli
       });
     }
 
-    request.log.error({ err: error }, "Unhandled error");
+    request.log.error({ err: rootCause(error) }, "Unhandled error");
     return sendProblem(reply, { type: "about:blank", title: "Internal Server Error", status: 500 });
   });
 }

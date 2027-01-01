@@ -12,6 +12,9 @@ const config: AppConfig = {
   databaseUrl: "postgres://pmi:secret@db.example:6543/pmi",
   logLevel: "fatal",
   webDistDir: undefined,
+  authSecret: "only-for-tests-only-for-tests-only-for-tests",
+  authUrl: "http://localhost:5173",
+  demoPassword: "only-for-tests",
 };
 
 const fakeDatabase: Database = {
@@ -29,6 +32,7 @@ function dependencies(overrides: Partial<StartupDependencies> = {}) {
     runMigrations: async () => {},
     createDatabase: () => fakeDatabase,
     importDestinations: async () => {},
+    createDemoAccounts: async () => {},
     exit: (code) => {
       throw new ExitCalled(`exit ${code}`);
     },
@@ -78,7 +82,7 @@ describe("start", () => {
 
     await expect(start(deps)).rejects.toThrow("exit 1");
     expect(log.error).toHaveBeenCalledWith(
-      "Startup failed while loading data/destinations.json into PostgreSQL at db.example:6543/pmi (✖ Too small: expected number to be >0\n  → at id).",
+      "Startup failed while loading data/destinations.json or the demo accounts into PostgreSQL at db.example:6543/pmi (✖ Too small: expected number to be >0\n  → at id).",
     );
   });
 

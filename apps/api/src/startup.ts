@@ -1,15 +1,18 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
+import { createAccountStore } from "./adapters/persistence/accounts.ts";
 import type { Database, PoolOptions } from "./adapters/persistence/database.ts";
 import { createDestinationStore } from "./adapters/persistence/destination-store.ts";
 import { buildApp } from "./app.ts";
 import type { AppConfig } from "./config.ts";
+import { rootCause } from "./root-cause.ts";
 
 export type StartupDependencies = {
   config: AppConfig;
   runMigrations(url: string, options: PoolOptions): Promise<void>;
   createDatabase(url: string, options: PoolOptions): Database;
   importDestinations(db: Database["db"]): Promise<void>;
+  createDemoAccounts(db: Database["db"], password: string): Promise<void>;
   exit(code: number): never;
   log: { error(message: string, error?: unknown): void; warn(message: string): void };
 };
@@ -24,9 +27,9 @@ export function describeDatabase(url: string): string {
 
 /** The innermost cause's message: drizzle wraps driver errors in a "Failed query" error. */
 function messageOf(error: unknown): string {
-  if (error instanceof z.ZodError) return z.prettifyError(error);
-  if (!(error instanceof Error)) return String(error);
-  return error.cause === undefined ? error.message : messageOf(error.cause);
+  const cause = rootCause(error);
+  if (cause instanceof z.ZodError) return z.prettifyError(cause);
+  return cause instanceof Error ? cause.message : String(cause);
 }
 
 /** Applies migrations, loads the destinations and starts listening; exits if the migrations or the import fail. */
@@ -51,9 +54,10 @@ export async function start(deps: StartupDependencies): Promise<FastifyInstance>
   const database = deps.createDatabase(config.databaseUrl, poolOptions);
   try {
     await deps.importDestinations(database.db);
+    await deps.createDemoAccounts(database.db, config.demoPassword);
   } catch (error) {
     log.error(
-      `Startup failed while loading data/destinations.json into PostgreSQL at ${target} (${messageOf(error)}).`,
+      `Startup failed while loading data/destinations.json or the demo accounts into PostgreSQL at ${target} (${messageOf(error)}).`,
     );
     return deps.exit(1);
   }
@@ -62,6 +66,7 @@ export async function start(deps: StartupDependencies): Promise<FastifyInstance>
     config,
     readiness: database.readiness,
     destinations: createDestinationStore(database.db),
+    accounts: createAccountStore(database.db),
   });
   app.addHook("onClose", () => database.close());
 

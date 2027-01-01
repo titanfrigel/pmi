@@ -1,3 +1,4 @@
+import { createDemoAccounts } from "./adapters/persistence/accounts.ts";
 import { createDatabase } from "./adapters/persistence/database.ts";
 import { importDestinations } from "./adapters/persistence/destination-store.ts";
 import { runMigrations } from "./adapters/persistence/migrate.ts";
@@ -21,6 +22,7 @@ const app = await start({
   runMigrations,
   createDatabase,
   importDestinations,
+  createDemoAccounts,
   exit: (code) => process.exit(code),
   log: { error: console.error, warn: console.warn },
 });

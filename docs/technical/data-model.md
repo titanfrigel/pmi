@@ -72,3 +72,57 @@ The students and destinations as a run used them. Runs on the same input share o
 | `created_at` | timestamptz | Date of the run |
 
 The score breakdown of each wish is not stored. It is computed again from the input and the configuration version.
+
+## Accounts and sessions
+
+```mermaid
+erDiagram
+  users ||--o{ accounts : "signs in with"
+  users ||--o{ sessions : "opens"
+```
+
+[Better Auth](https://www.better-auth.com/docs/concepts/database) reads and writes these tables ([ADR 0005](../adr/0005-authentication.md)). Deleting a user deletes their accounts and sessions. Every table also has `id` (uuid, primary key), `created_at` and `updated_at` (timestamptz).
+
+### `users`
+
+| Field | Type | Meaning |
+|---|---|---|
+| `name` | text | Name shown in the apps |
+| `email` | text | Sign-in email, in lower case; unique |
+| `email_verified` | boolean | Not used: no email is sent |
+| `image` | text | Not used |
+| `role` | user_role | `student` or `admin`; only the server sets it |
+
+### `accounts`
+
+One row for each way a user signs in. Today that is a password only.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `user_id` | uuid | The user it belongs to |
+| `provider_id` | text | `credential` for a password |
+| `account_id` | text | The user's id, for a password |
+| `password` | text | scrypt hash and its salt |
+| `access_token`, `refresh_token`, `id_token`, `scope` | text | Not used: for sign-in through another service |
+| `access_token_expires_at`, `refresh_token_expires_at` | timestamptz | Not used |
+
+### `sessions`
+
+Signing out deletes the row, so the cookie stops working at once.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `user_id` | uuid | The signed-in user |
+| `token` | text | Random value that the session cookie carries, signed; unique |
+| `expires_at` | timestamptz | End of the session, 7 days after sign-in |
+| `ip_address`, `user_agent` | text | Client address and browser at sign-in |
+
+### `verifications`
+
+Short-lived codes for email checks and password resets. Better Auth requires the table; nothing writes to it today.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `identifier` | text | What the code is for |
+| `value` | text | The code |
+| `expires_at` | timestamptz | End of validity |

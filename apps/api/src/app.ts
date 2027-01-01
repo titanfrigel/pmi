@@ -1,5 +1,6 @@
 import fastifySwagger from "@fastify/swagger";
 import fastifySwaggerUi from "@fastify/swagger-ui";
+import type { BetterAuthOptions } from "better-auth";
 import Fastify, { type FastifyInstance } from "fastify";
 import {
   jsonSchemaTransform,
@@ -7,6 +8,7 @@ import {
   serializerCompiler,
   validatorCompiler,
 } from "fastify-type-provider-zod";
+import { registerAuth } from "./adapters/auth/auth.ts";
 import { destinationRoutes } from "./adapters/http/destination-routes.ts";
 import { registerErrorHandling } from "./adapters/http/error-handler.ts";
 import { healthRoutes } from "./adapters/http/health-routes.ts";
@@ -20,14 +22,19 @@ export type AppDependencies = {
   config: AppConfig;
   readiness: ReadinessProbe;
   destinations: DestinationStore<Destination>;
+  accounts: BetterAuthOptions["database"];
 };
 
 export async function buildApp({
   config,
   readiness,
   destinations,
+  accounts,
 }: AppDependencies): Promise<FastifyInstance> {
-  const app = Fastify({ logger: { level: config.logLevel } });
+  const app = Fastify({
+    // PostgreSQL puts the conflicting value, which can be an email, in the detail of an error.
+    logger: { level: config.logLevel, redact: ["err.detail"] },
+  });
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
   registerErrorHandling(app, { serveAppShell: config.webDistDir !== undefined });
@@ -44,6 +51,7 @@ export async function buildApp({
     await app.register(fastifySwaggerUi, { routePrefix: "/api/docs" });
   }
 
+  registerAuth(app, config, accounts);
   await app.register(healthRoutes, { prefix: "/api", readiness });
   await app.register(destinationRoutes, { prefix: "/api", destinations });
   if (config.webDistDir !== undefined) {

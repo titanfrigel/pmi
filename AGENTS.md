@@ -21,7 +21,7 @@ Web platform and native Android app for a fictional engineering school that assi
 - Web: Vite + React SPA with React Router and TanStack Query, served by the API ([ADR 0002](docs/adr/0002-core-stack.md), [ADR 0008](docs/adr/0008-data-fetching-and-offline-catalogue.md)).
 - Mobile: Expo / React Native, Android only, development build; offline catalogue via TanStack Query persisted to expo-sqlite; push via expo-notifications ([ADR 0008](docs/adr/0008-data-fetching-and-offline-catalogue.md), [ADR 0009](docs/adr/0009-result-notifications.md)).
 - Data: PostgreSQL with Drizzle ORM and drizzle-kit migrations ([ADR 0004](docs/adr/0004-database-and-orm.md)).
-- Auth: Better Auth, roles student and admin; authorisation in the application layer ([ADR 0005](docs/adr/0005-authentication.md)).
+- Auth: Better Auth, roles student and admin; authorisation in our own route hooks ([ADR 0005](docs/adr/0005-authentication.md)).
 - Maps: MapLibre (web and mobile) with OpenFreeMap tiles ([ADR 0010](docs/adr/0010-maps-and-tiles.md)).
 - Domain: own rules-engine configuration format; Gale-Shapley and Boston algorithms ([ADR 0011](docs/adr/0011-rules-engine-representation.md), [ADR 0012](docs/adr/0012-assignment-algorithms.md)).
 - Hosting: Render web service (API + web) and Neon PostgreSQL; docs on GitHub Pages with VitePress ([ADR 0006](docs/adr/0006-hosting.md), [ADR 0013](docs/adr/0013-documentation-site.md)).
